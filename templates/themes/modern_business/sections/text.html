@@ -1,0 +1,23 @@
+<section class="py-20 {% if section.custom_css_class %}{{ section.custom_css_class }}{% endif %}"
+         {% if section.background_color %}style="background-color: {{ section.background_color }};"{% endif %}>
+    
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if section.content.title %}
+        <h2 class="text-3xl font-bold mb-8">
+            {{ section.content.title }}
+        </h2>
+        {% endif %}
+        
+        {% if section.content.html_content %}
+        <div class="prose lg:prose-xl">
+            {{ section.content.html_content|safe }}
+        </div>
+        {% endif %}
+        
+        {% if section.content.text_content %}
+        <div class="text-lg text-gray-700 leading-relaxed">
+            {{ section.content.text_content|linebreaks }}
+        </div>
+        {% endif %}
+    </div>
+</section>

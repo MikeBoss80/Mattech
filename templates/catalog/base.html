@@ -1,0 +1,170 @@
+{% comment %}
+Template Base: Catálogo
+Extiende workspace/base.html con layout específico para catálogo
+
+Bloques disponibles para override:
+- title: Título de página
+- page_header: Header con título y acciones
+- content: Contenido principal
+- sidebar: Sidebar derecho (opcional)
+
+Variables de contexto:
+- current_business: Negocio actual
+- title: Titulo de página
+- subtitle: Subtítulo
+
+Uso:
+{% extends "catalog/base.html" %}
+
+{% block title %}Mis Productos{% endblock %}
+
+{% block page_header %}
+  {# Override header si lo necesitas #}
+{% endblock %}
+
+{% block content %}
+  {# Tu contenido aquí #}
+{% endblock %}
+{% endcomment %}
+
+{% extends "workspace/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/catalog/theme-variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/catalog/components.css' %}">
+    {% if business_theme %}
+        <link rel="stylesheet" href="{% static 'css/business/' %}{{ current_business.slug }}_theme.css">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <div class="catalog-wrapper" style="
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: var(--spacing-lg);
+    ">
+        {% block page_header %}
+            <div class="catalog-header" style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--spacing-lg);
+                flex-wrap: wrap;
+            ">
+                <div>
+                    {% if title %}
+                        <h1 style="
+                            font-size: var(--text-3xl);
+                            font-weight: var(--font-bold);
+                            color: var(--color-text-primary);
+                            margin: 0 0 var(--spacing-sm) 0;
+                        ">
+                            {{ title }}
+                        </h1>
+                    {% endif %}
+                    {% if subtitle %}
+                        <p style="
+                            font-size: var(--text-sm);
+                            color: var(--color-text-tertiary);
+                            margin: 0;
+                        ">
+                            {{ subtitle }}
+                        </p>
+                    {% endif %}
+                </div>
+                
+                <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                    {% block header_actions %}{% endblock %}
+                </div>
+            </div>
+        {% endblock %}
+        
+        {% comment %} Messages {% endcomment %}
+        {% if messages %}
+            <div class="catalog-messages" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %}"
+                         style="
+                             padding: var(--spacing-md) var(--spacing-lg);
+                             border-radius: var(--border-radius-md);
+                             border-left: 4px solid;
+                             {% if 'danger' in message.tags %}
+                                 background-color: var(--color-danger-light);
+                                 color: #7f1d1d;
+                                 border-color: var(--color-danger);
+                             {% elif 'warning' in message.tags %}
+                                 background-color: var(--color-warning-light);
+                                 color: #78350f;
+                                 border-color: var(--color-warning);
+                             {% elif 'error' in message.tags %}
+                                 background-color: var(--color-danger-light);
+                                 color: #7f1d1d;
+                                 border-color: var(--color-danger);
+                             {% else %}
+                                 background-color: var(--color-info-light);
+                                 color: #0c4a6e;
+                                 border-color: var(--color-info);
+                             {% endif %}
+                         ">
+                        {{ message }}
+                        <button onclick="this.parentElement.style.display='none';" style="
+                            margin-left: auto;
+                            background: none;
+                            border: none;
+                            font-size: var(--text-lg);
+                            cursor: pointer;
+                            opacity: 0.7;
+                        ">✕</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% comment %} Main content area {% endcomment %}
+        <div class="catalog-main" style="
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        ">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    
+    {% comment %} Theming instructions {% endcomment %}
+    <script>
+        // Sistema de theming: los negocios pueden customizar el CSS aquí
+        // Ver: Catalog Theming Guide
+        
+        // Ejemplo - sobrescribir variable en runtime:
+        // document.documentElement.style.setProperty('--color-primary', '#ff0000');
+    </script>
+    
+    <style>
+        /* Responsive grid */
+        @media (min-width: 1024px) {
+            .catalog-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 640px) {
+            .catalog-wrapper {
+                padding: var(--spacing-md);
+            }
+            
+            .catalog-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .catalog-header h1 {
+                font-size: var(--text-2xl);
+            }
+        }
+    </style>
+{% endblock %}

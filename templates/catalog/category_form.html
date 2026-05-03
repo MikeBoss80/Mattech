@@ -1,0 +1,97 @@
+{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Editar{% else %}Nueva{% endif %} Categoría{% endblock %}
+
+{% block page_header %}
+    <div>
+        <h1 style="
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin: 0 0 var(--spacing-sm) 0;
+        ">
+            {% if form.instance.pk %}✏️ Editar{% else %}➕ Nueva{% endif %} Categoría
+        </h1>
+        <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+            {% if form.instance.pk %}
+                Actualiza los datos de la categoría "{{ form.instance.name }}"
+            {% else %}
+                Crear una nueva categoría para tu catálogo
+            {% endif %}
+        </p>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="form-container" style="
+        max-width: 600px;
+        margin: 0 auto;
+    ">
+        <div class="form-card" style="
+            background: var(--color-bg-primary);
+            border: var(--border-width-default) solid var(--color-border-light);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-2xl);
+        ">
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger" style="
+                    padding: var(--spacing-lg);
+                    background-color: var(--color-danger-light);
+                    border: var(--border-width-default) solid var(--color-danger);
+                    border-radius: var(--border-radius-md);
+                    color: #7f1d1d;
+                    margin-bottom: var(--spacing-lg);
+                ">
+                    <p style="margin: 0; font-weight: var(--font-semibold);">❌ Errores en el formulario:</p>
+                    {% for error in form.non_field_errors %}
+                        <p style="margin: var(--spacing-sm) 0 0 0;">• {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <form method="post" enctype="multipart/form-data" style="display: grid; gap: var(--spacing-lg);">
+                {% csrf_token %}
+                
+                {% include "components/catalog/form_field.html" with field=form.name %}
+                
+                {% include "components/catalog/form_field.html" with field=form.description %}
+                
+                {% include "components/catalog/form_field.html" with field=form.icon %}
+                
+                {% include "components/catalog/form_field.html" with field=form.status %}
+                
+                {% comment %} Form Actions {% endcomment %}
+                <div class="form-actions" style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: var(--spacing-md);
+                    margin-top: var(--spacing-2xl);
+                    padding-top: var(--spacing-lg);
+                    border-top: var(--border-width-default) solid var(--color-border-light);
+                ">
+                    {% include "components/catalog/button.html" with text="Guardar" type="submit" variant="primary" %}
+                    {% include "components/catalog/button.html" with text="Cancelar" url=back_url variant="secondary" %}
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    {% comment %} Delete Button (only for edit) {% endcomment %}
+    {% if form.instance.pk %}
+        <div class="delete-section" style="
+            max-width: 600px;
+            margin: var(--spacing-3xl) auto 0;
+            text-align: center;
+            padding: var(--spacing-lg);
+        ">
+            <p style="
+                color: var(--color-text-tertiary);
+                margin-bottom: var(--spacing-md);
+                font-size: var(--text-sm);
+            ">
+                ¿Necesitas eliminar esta categoría?
+            </p>
+            {% include "components/catalog/button.html" with text="Eliminar Categoría" url=delete_url variant="danger" size="sm" %}
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "showcase/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0 tech-grid"></div>
+    <div class="absolute -left-20 top-12 h-72 w-72 rounded-full bg-[#ff6d4d]/15 blur-3xl"></div>
+    <div class="absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#ff3d3d]/15 blur-3xl"></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 text-center">
+            <p class="text-sm uppercase tracking-[0.28em] text-[#ff9a84]">Contacto</p>
+            <h1 class="font-display mt-3 text-4xl text-white sm:text-5xl">Hablemos de tu presencia digital</h1>
+            <p class="mx-auto mt-4 max-w-2xl text-gray-300">
+                Cuéntanos sobre tu negocio y te ayudamos a definir la mejor estructura de sitio, servicios y captación de clientes potenciales.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <aside class="glass-card rounded-3xl p-6 sm:p-8 lg:col-span-4">
+                <h2 class="font-display text-2xl text-white">Canales directos</h2>
+                <ul class="mt-6 space-y-4 text-sm text-gray-300">
+                    <li class="rounded-xl border border-white/10 bg-white/5 p-4">
+                        <p class="font-semibold text-white">Email</p>
+                        <p class="mt-1 text-gray-400">mattech.contact@gmail.com</p>
+                    </li>
+                    <li class="rounded-xl border border-white/10 bg-white/5 p-4">
+                        <p class="font-semibold text-white">WhatsApp</p>
+                        <p class="mt-1 text-gray-400">+57 320 568 0051</p>
+                    </li>
+                    <li class="rounded-xl border border-white/10 bg-white/5 p-4">
+                        <p class="font-semibold text-white">Horario</p>
+                        <p class="mt-1 text-gray-400">Lun - Vie | 9:00 AM - 5:00 PM</p>
+                    </li>
+                </ul>
+
+                <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-3">
+                    <img src="{% static 'images/showcase/image-8.jpg' %}" alt="Vista previa de contacto MatTech" class="w-full rounded-xl border border-white/10">
+                </div>
+            </aside>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 lg:col-span-8">
+                <form method="post" class="space-y-6">
+                    {% csrf_token %}
+                    
+                    {% if messages %}
+                        <div class="space-y-3">
+                            {% for message in messages %}
+                                <div class="mt-alert {% if message.level_tag == 'success' %}mt-alert-success{% elif message.level_tag == 'error' %}mt-alert-error{% elif message.level_tag == 'warning' %}mt-alert-warning{% else %}mt-alert-info{% endif %}">
+                                    <svg class="mt-alert-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.53-9.97a.75.75 0 10-1.06-1.06L9 10.44 7.53 8.97a.75.75 0 10-1.06 1.06l2 2c.3.3.77.3 1.06 0l4-4z" clip-rule="evenodd" />
+                                    </svg>
+                                    <p class="text-sm font-medium leading-relaxed">{{ message }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <div>
+                            <label for="name" class="mb-2 block text-sm font-semibold text-white">Nombre Completo</label>
+                            <input id="name" type="text" name="name" placeholder="Ej: Laura Martinez" class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:border-[#ff6d4d] focus:outline-none focus:ring-2 focus:ring-[#ff6d4d]/30" required>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="mb-2 block text-sm font-semibold text-white">Telefono</label>
+                            <input id="phone" type="tel" name="phone" placeholder="Ej: +57 300 000 0000" class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:border-[#ff6d4d] focus:outline-none focus:ring-2 focus:ring-[#ff6d4d]/30">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="mb-2 block text-sm font-semibold text-white">Correo Empresarial</label>
+                        <input id="email" type="email" name="email" placeholder="tu@negocio.com" class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:border-[#ff6d4d] focus:outline-none focus:ring-2 focus:ring-[#ff6d4d]/30" required>
+                    </div>
+
+                    <div>
+                        <label for="business_type" class="mb-2 block text-sm font-semibold text-white">Tipo de Negocio</label>
+                        <select id="business_type" name="business_type" required class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white focus:border-[#ff6d4d] focus:outline-none focus:ring-2 focus:ring-[#ff6d4d]/30">
+                            <option value="" class="bg-[#0f141d]">Selecciona una opcion</option>
+                            <option value="barberia" class="bg-[#0f141d]">Barberia</option>
+                            <option value="restaurante" class="bg-[#0f141d]">Restaurante</option>
+                            <option value="pasteleria" class="bg-[#0f141d]">Pasteleria</option>
+                            <option value="lavanderia" class="bg-[#0f141d]">Lavanderia</option>
+                            <option value="tienda" class="bg-[#0f141d]">Tienda</option>
+                            <option value="otro" class="bg-[#0f141d]">Otro</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="mb-2 block text-sm font-semibold text-white">Mensaje</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Cuentanos que quieres construir con MatTech..." class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:border-[#ff6d4d] focus:outline-none focus:ring-2 focus:ring-[#ff6d4d]/30" required></textarea>
+                    </div>
+
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <p class="text-xs text-gray-400">Al enviar aceptas ser contactado para una demo comercial.</p>
+                        <button type="submit" class="inline-flex items-center justify-center rounded-xl px-8 py-3 text-sm font-semibold text-white brand-button transition-transform duration-300 hover:scale-105">
+                            CONECTAR CON MATTECH
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

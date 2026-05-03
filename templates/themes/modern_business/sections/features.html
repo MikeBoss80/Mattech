@@ -1,0 +1,35 @@
+<section class="py-20 {% if section.custom_css_class %}{{ section.custom_css_class }}{% endif %}"
+         {% if section.background_color %}style="background-color: {{ section.background_color }};"{% endif %}>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if section.content.title %}
+        <h2 class="text-4xl font-bold text-center mb-12">
+            {{ section.content.title }}
+        </h2>
+        {% endif %}
+        
+        {% if section.content.subtitle %}
+        <p class="text-xl text-center text-gray-600 mb-12">
+            {{ section.content.subtitle }}
+        </p>
+        {% endif %}
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for feature in section.content.features %}
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                {% if feature.icon %}
+                <div class="text-4xl mb-4">{{ feature.icon }}</div>
+                {% endif %}
+                
+                <h3 class="text-xl font-semibold mb-3">
+                    {{ feature.title }}
+                </h3>
+                
+                <p class="text-gray-600">
+                    {{ feature.description }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

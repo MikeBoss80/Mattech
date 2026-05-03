@@ -1,0 +1,63 @@
+{% extends "showcase/base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <h1 class="text-4xl font-bold text-center mb-12">Pricing Plans</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Basic Plan -->
+        <div class="border rounded-lg p-8 hover:shadow-xl transition">
+            <h3 class="text-2xl font-bold mb-4">Basic</h3>
+            <div class="text-4xl font-bold mb-6">$29<span class="text-lg text-gray-600">/mo</span></div>
+            <ul class="space-y-3 mb-8">
+                <li>✅ 5 páginas</li>
+                <li>✅ 500MB storage</li>
+                <li>✅ 3 users</li>
+                <li>✅ Basic components</li>
+                <li>✅ Email support</li>
+            </ul>
+            <a href="#" class="block text-center bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300">
+                Get Started
+            </a>
+        </div>
+
+        <!-- Professional Plan -->
+        <div class="border-4 border-blue-600 rounded-lg p-8 hover:shadow-xl transition relative">
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm">
+                Popular
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Professional</h3>
+            <div class="text-4xl font-bold mb-6">$79<span class="text-lg text-gray-600">/mo</span></div>
+            <ul class="space-y-3 mb-8">
+                <li>✅ 20 páginas</li>
+                <li>✅ 2GB storage</li>
+                <li>✅ 10 users</li>
+                <li>✅ Premium components</li>
+                <li>✅ 2 custom features</li>
+                <li>✅ Priority support</li>
+            </ul>
+            <a href="#" class="block text-center bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                Get Started
+            </a>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="border rounded-lg p-8 hover:shadow-xl transition">
+            <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+            <div class="text-4xl font-bold mb-6">$299<span class="text-lg text-gray-600">/mo</span></div>
+            <ul class="space-y-3 mb-8">
+                <li>✅ Unlimited pages</li>
+                <li>✅ 10GB storage</li>
+                <li>✅ Unlimited users</li>
+                <li>✅ All components</li>
+                <li>✅ Unlimited custom features</li>
+                <li>✅ Custom theme</li>
+                <li>✅ Dedicated support</li>
+            </ul>
+            <a href="#" class="block text-center bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-900">
+                Contact Sales
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

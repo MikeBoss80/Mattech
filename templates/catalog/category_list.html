@@ -1,0 +1,126 @@
+﻿{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}CategorÃ­as{% endblock %}
+
+{% block page_header %}
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--spacing-lg);
+    ">
+        <div>
+            <h1 style="
+                font-size: var(--text-2xl);
+                font-weight: var(--font-bold);
+                margin: 0 0 var(--spacing-sm) 0;
+            ">ðŸ“ CategorÃ­as</h1>
+            <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+                Gestiona las categorÃ­as de tu catÃ¡logo
+            </p>
+        </div>
+        
+        {% block header_actions %}
+            {% include "components/catalog/button.html" with text="+ Nueva CategorÃ­a" url=add_url variant="primary" %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    {% if categories %}
+        <div class="responsive-table" style="
+            overflow-x: auto;
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            {% include "components/catalog/table.html" %}
+                <thead style="
+                    background-color: var(--color-bg-secondary);
+                    border-bottom: var(--border-width-default) solid var(--color-border-light);
+                ">
+                    <tr>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Nombre</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">DescripciÃ³n</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: center;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Estado</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: right;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                        <tr style="
+                            border-bottom: var(--border-width-default) solid var(--color-border-light);
+                            transition: background-color var(--duration-base);
+                        " 
+                            onmouseover="this.style.backgroundColor='var(--color-bg-hover)'"
+                            onmouseout="this.style.backgroundColor='transparent'">
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                font-weight: var(--font-semibold);
+                            ">
+                                {{ category.name }}
+                            </td>
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                color: var(--color-text-secondary);
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                                max-width: 300px;
+                            ">
+                                {{ category.description|truncatewords:15 }}
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md); text-align: center;">
+                                {% include "components/catalog/badge_status.html" with status=category.is_active|yesno:"active,archived" %}
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md); text-align: right;">
+                                <div style="display: flex; gap: var(--spacing-sm); justify-content: flex-end;">
+                                    {% url 'catalog:category_edit' category.pk as category_edit_url %}
+                                    {% url 'catalog:category_delete' category.pk as category_delete_url %}
+                                    {% include "components/catalog/button.html" with text="Editar" url=category_edit_url variant="ghost" size="sm" %}
+                                    {% include "components/catalog/button.html" with text="Eliminar" url=category_delete_url variant="ghost" size="sm" %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            
+        </div>
+    {% else %}
+        {% include "components/catalog/empty_state.html" with icon="ðŸ“" title="Sin categorÃ­as" text="Crea tu primera categorÃ­a para comenzar a gestionar tu catÃ¡logo." button_text="Nueva CategorÃ­a" button_url=add_url %}
+    {% endif %}
+{% endblock %}
+

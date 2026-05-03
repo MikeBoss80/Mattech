@@ -1,0 +1,114 @@
+{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block page_header %}
+    <div>
+        <h1 style="
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin: 0 0 var(--spacing-sm) 0;
+        ">⚠️ Confirmar Eliminación</h1>
+        <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+            Esta acción no se puede deshacer
+        </p>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="confirm-container" style="
+        max-width: 500px;
+        margin: 0 auto;
+    ">
+        <div class="confirm-card" style="
+            background: var(--color-bg-primary);
+            border: var(--border-width-default) solid var(--color-border-light);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-3xl);
+            text-align: center;
+        ">
+            <div style="
+                font-size: var(--text-4xl);
+                margin-bottom: var(--spacing-lg);
+            ">⚠️</div>
+            
+            <h2 style="
+                font-size: var(--text-2xl);
+                font-weight: var(--font-bold);
+                margin: 0 0 var(--spacing-md) 0;
+                color: var(--color-danger);
+            ">¿Estás seguro?</h2>
+            
+            <p style="
+                font-size: var(--text-lg);
+                color: var(--color-text-secondary);
+                margin: 0 0 var(--spacing-lg) 0;
+                line-height: 1.6;
+            ">
+                Estás a punto de eliminar:
+            </p>
+            
+            {% comment %} Object Info {% endcomment %}
+            <div class="object-info" style="
+                padding: var(--spacing-lg);
+                background: var(--color-bg-secondary);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                margin-bottom: var(--spacing-2xl);
+                text-align: left;
+            ">
+                {% if object_name %}
+                    <p style="
+                        margin: 0;
+                        font-weight: var(--font-semibold);
+                        font-size: var(--text-lg);
+                        word-break: break-word;
+                    ">
+                        📌 {{ object_type }}: <strong>{{ object_name }}</strong>
+                    </p>
+                {% endif %}
+                {% if object_details %}
+                    {% for detail in object_details %}
+                        <p style="
+                            margin: var(--spacing-sm) 0 0 0;
+                            color: var(--color-text-tertiary);
+                            font-size: var(--text-sm);
+                        ">
+                            • {{ detail }}
+                        </p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            
+            <div class="warning-box" style="
+                padding: var(--spacing-lg);
+                background: var(--color-danger-light);
+                border: var(--border-width-default) solid var(--color-danger);
+                border-radius: var(--border-radius-md);
+                margin-bottom: var(--spacing-2xl);
+            ">
+                <p style="
+                    margin: 0;
+                    color: #7f1d1d;
+                    font-weight: var(--font-semibold);
+                ">
+                    ⚠️ Esta acción es permanente y no se puede deshacer.
+                </p>
+            </div>
+            
+            <div class="actions" style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: var(--spacing-md);
+            ">
+                {% include "components/catalog/button.html" with text="Cancelar" url=cancel_url variant="secondary" %}
+                
+                <form method="post" style="display: contents;">
+                    {% csrf_token %}
+                    {% include "components/catalog/button.html" with text="Sí, Eliminar" type="submit" variant="danger" %}
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

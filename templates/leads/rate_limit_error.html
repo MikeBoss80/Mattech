@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Límite de solicitudes excedido</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-md w-full">
+        <!-- Error Card -->
+        <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+            <!-- Icon -->
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-100">
+                    <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Heading -->
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">
+                Límite de solicitudes excedido
+            </h1>
+
+            <!-- Description -->
+            <p class="text-gray-600 mb-6">
+                Has enviado demasiadas solicitudes en poco tiempo. Por favor, intenta de nuevo en aproximadamente
+                <span class="font-semibold text-gray-900">{{ minutes_remaining }} minuto{{ minutes_remaining|pluralize }}</span>.
+            </p>
+
+            <!-- Technical Info (for debugging) -->
+            <div class="bg-gray-50 rounded p-4 mb-6 text-sm text-gray-600 text-left">
+                <p class="mb-1">
+                    <span class="font-semibold">Reintenta en:</span>
+                    <span class="text-gray-900">{{ retry_after }} segundos</span>
+                </p>
+                {% if details %}
+                    <p class="mb-1">
+                        <span class="font-semibold">Estado:</span>
+                    </p>
+                    <ul class="ml-2 space-y-1">
+                        {% for key, detail in details.items %}
+                            <li class="text-xs">
+                                <span class="text-gray-700">{{ key|slice:":20" }}...</span>
+                                <span class="{% if detail.allowed %}text-green-600 font-semibold{% else %}text-red-600 font-semibold{% endif %}">
+                                    {% if detail.allowed %}✓ OK{% else %}✗ Excedido{% endif %}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Tips -->
+            <div class="bg-blue-50 border border-blue-200 rounded p-4 mb-6 text-left">
+                <p class="text-sm text-blue-900">
+                    <span class="font-semibold">💡 Consejo:</span> Si usas un formulario automatizado, considera espaciar las solicitudes o contactar al propietario del sitio.
+                </p>
+            </div>
+
+            <!-- Action Button -->
+            <a href="/" class="inline-flex items-center justify-center w-full px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg transition-colors duration-200">
+                Volver al inicio
+            </a>
+        </div>
+
+        <!-- Footer Info -->
+        <p class="text-center text-gray-500 text-sm mt-6">
+            Código de error: <span class="font-mono text-gray-700">429 Too Many Requests</span>
+        </p>
+    </div>
+</body>
+</html>

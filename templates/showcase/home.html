@@ -1,0 +1,249 @@
+{% extends "showcase/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden tech-grid">
+    <div class="absolute inset-0">
+        <div class="absolute -top-20 left-[10%] h-72 w-72 rounded-full bg-[#ff6d4d]/20 blur-3xl"></div>
+        <div class="absolute top-20 right-[8%] h-64 w-64 rounded-full bg-[#ff3d3d]/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs uppercase tracking-wider text-gray-200">
+                    SaaS Multi-Tenant para negocios
+                </span>
+                <h1 class="font-display mt-6 text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
+                    Desarrollar y Escalar
+                    <span class="bg-gradient-to-r from-[#ff6d4d] to-[#ff3d3d] bg-clip-text text-transparent">Soluciones Digitales</span>
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg text-gray-300">
+                    MatTech permite a negocios crear su presencia digital con sitios profesionales, gestion de servicios y captura de leads desde una sola plataforma.
+                </p>
+
+                <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                    <a href="{% url 'showcase:signup' %}" class="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-semibold text-white brand-button transition-transform duration-300 hover:scale-105">
+                        Comenzar ahora
+                    </a>
+                    <a href="#features" class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:border-[#ff6d4d]/60 hover:bg-white/10">
+                        Explorar Plataforma
+                    </a>
+                </div>
+
+                <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="font-display text-3xl text-white">3s</p>
+                        <p class="text-sm text-gray-400">Experiencia agil desde el primer vistazo</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="font-display text-3xl text-white">+Valor</p>
+                        <p class="text-sm text-gray-400">Presencia digital que transmite profesionalismo</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="font-display text-3xl text-white">MVP</p>
+                        <p class="text-sm text-gray-400">Web orientada a generar contactos reales</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4">
+                        <p class="font-display text-3xl text-white">24/7</p>
+                        <p class="text-sm text-gray-400">Marca activa incluso fuera del horario comercial</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="glass-card rounded-3xl p-4 sm:p-6">
+                    <img src="{% static 'images/showcase/image-2.jpg' %}" alt="Preview del dashboard de MatTech" class="w-full rounded-2xl border border-white/10">
+                    <div class="mt-4 rounded-xl border border-white/10 bg-white/5 p-3">
+                        <p class="text-sm text-gray-300">Una experiencia visual fuerte genera confianza antes de la primera conversación comercial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-16 border-y border-white/10 py-7">
+            <p class="text-xs uppercase tracking-[0.3em] text-gray-500">Tipos De Negocios Que Impulsaron Su Presencia Digital Con MatTech</p>
+            <div class="mt-4 grid grid-cols-2 gap-4 text-sm text-gray-400 sm:grid-cols-4">
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">Barberias</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">Clinicas</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">Pastelerias</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">Restaurantes</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">Tiendas</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">Lavanderias</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14">
+            <p class="text-sm uppercase tracking-[0.25em] text-[#ff9a84]">Servicios</p>
+            <h2 class="font-display mt-3 text-3xl text-white sm:text-4xl">Una presencia digital que no solo se ve bien, tambien vende mejor</h2>
+            <p class="mt-4 max-w-3xl text-gray-400">MatTech combina diseño, claridad comercial y estructura para ayudar a negocios a presentarse con autoridad, conectar con su audiencia y convertir visitas en oportunidades.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <article class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">01 Website Platform</h3>
+                    <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs text-emerald-300">MVP</span>
+                </div>
+                <p class="mt-3 text-gray-400">Sitios pensados para causar una gran primera impresion, comunicar confianza y posicionar mejor la propuesta de valor del negocio.</p>
+            </article>
+            <article class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">02 Lead Management</h3>
+                    <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs text-emerald-300">MVP</span>
+                </div>
+                <p class="mt-3 text-gray-400">Cada visita puede transformarse en una conversación comercial gracias a formularios claros y flujos centrados en captar interes real.</p>
+            </article>
+            <article class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">03 CRM Integration</h3>
+                    <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs text-amber-300">Roadmap</span>
+                </div>
+                <p class="mt-3 text-gray-400">Proxima evolucion para negocios que quieran conectar su presencia digital con procesos comerciales mas maduros y medibles.</p>
+            </article>
+            <article class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">04 Automation Tools</h3>
+                    <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs text-amber-300">Roadmap</span>
+                </div>
+                <p class="mt-3 text-gray-400">Pensado para escalar sin perder calidad: menos tareas repetitivas, mas foco en atencion, conversion y crecimiento.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-sm uppercase tracking-[0.25em] text-[#ff9a84]">Features</p>
+                <h2 class="font-display mt-3 text-3xl text-white sm:text-4xl">Diseñado para impresionar. Construido para convertir.</h2>
+            </div>
+            <a href="{% url 'showcase:examples' %}" class="inline-flex w-fit items-center justify-center rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-white/10">Ver ejemplos</a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <article class="glass-card rounded-3xl p-5 sm:p-7">
+                <img src="{% static 'images/showcase/image-3.jpg' %}" alt="Website Builder de MatTech" class="w-full rounded-2xl border border-white/10">
+                <div class="mt-5 flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">Website Builder</h3>
+                    <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs text-emerald-300">MVP</span>
+                </div>
+                <p class="mt-3 text-gray-400">Una base visual pensada para comunicar mejor, verse premium y elevar la percepcion de marca desde el primer segundo.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-5 sm:p-7">
+                <img src="{% static 'images/showcase/image-4.jpg    ' %}" alt="Lead Management de MatTech" class="w-full rounded-2xl border border-white/10">
+                <div class="mt-5 flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">Lead Management</h3>
+                    <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs text-emerald-300">MVP</span>
+                </div>
+                <p class="mt-3 text-gray-400">No se trata solo de recibir mensajes: se trata de facilitar que un visitante interesado decida escribirte hoy.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">Business Dashboard</h3>
+                    <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs text-amber-300">Fase 2</span>
+                </div>
+                <p class="mt-3 text-gray-400">Una vista clara del negocio para tomar mejores decisiones y entender que esta funcionando de verdad.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl text-white">Automation Engine</h3>
+                    <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs text-amber-300">Fase 3</span>
+                </div>
+                <p class="mt-3 text-gray-400">Creado para el siguiente nivel: crecer sin aumentar friccion operativa ni perder consistencia en la experiencia.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+            <p class="text-sm uppercase tracking-[0.25em] text-[#ff9a84]">Testimonios</p>
+            <h2 class="font-display mt-3 text-3xl text-white sm:text-4xl">Experiencias que validan la propuesta</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-4">
+                    <img src="{% static 'images/showcase/image-5.jpg' %}" alt="Cliente Ana Torres" class="h-14 w-14 rounded-full border border-white/20">
+                    <div>
+                        <p class="font-semibold text-white">Ana Torres</p>
+                        <p class="text-sm text-gray-400">Clinica dental</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-gray-300">"La diferencia no fue solo visual. Ahora transmitimos mas confianza y los pacientes entienden mejor nuestros servicios antes de escribirnos."</p>
+            </article>
+
+            <article class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-4">
+                    <img src="{% static 'images/showcase/image-6.jpg' %}" alt="Cliente Carlos Ruiz" class="h-14 w-14 rounded-full border border-white/20">
+                    <div>
+                        <p class="font-semibold text-white">Carlos Ruiz</p>
+                        <p class="text-sm text-gray-400">Barberia premium</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-gray-300">"Necesitabamos una imagen que estuviera a la altura de nuestra marca. MatTech nos dio una presencia mucho mas seria, moderna y convincente."</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq" class="py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center">
+            <p class="text-sm uppercase tracking-[0.25em] text-[#ff9a84]">FAQ</p>
+            <h2 class="font-display mt-3 text-3xl text-white sm:text-4xl">Preguntas frecuentes</h2>
+        </div>
+        <div class="space-y-4">
+            <details class="glass-card rounded-xl p-5">
+                <summary class="cursor-pointer font-semibold text-white">Que es MatTech y para quien esta pensado?</summary>
+                <p class="mt-3 text-gray-400">MatTech esta pensado para negocios que necesitan una presencia digital profesional, clara y lista para generar contactos sin depender de procesos complejos.</p>
+            </details>
+            <details class="glass-card rounded-xl p-5">
+                <summary class="cursor-pointer font-semibold text-white">Necesito conocimientos tecnicos para usarlo?</summary>
+                <p class="mt-3 text-gray-400">No. La experiencia esta orientada a negocio, para que puedas enfocarte en vender mejor y no en resolver complejidad tecnica.</p>
+            </details>
+            <details class="glass-card rounded-xl p-5">
+                <summary class="cursor-pointer font-semibold text-white">Puede adaptarse a distintos tipos de negocio?</summary>
+                <p class="mt-3 text-gray-400">Si. La propuesta esta diseñada para funcionar en sectores como salud, gastronomia, retail, servicios locales y marcas personales.</p>
+            </details>
+            <details class="glass-card rounded-xl p-5">
+                <summary class="cursor-pointer font-semibold text-white">Esto es solo una web o puede crecer con mi negocio?</summary>
+                <p class="mt-3 text-gray-400">La base actual ya resuelve presencia digital y captacion de leads, y esta preparada para crecer hacia funciones mas avanzadas conforme tu operacion lo necesite.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[#ff6d4d]/25 to-[#ff3d3d]/20 p-8 sm:p-12">
+            <div class="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#ff6d4d]/30 blur-3xl"></div>
+            <div class="relative z-10 text-center">
+                <h2 class="font-display text-3xl text-white sm:text-4xl">Tu marca merece una presencia digital que inspire confianza y genere accion.</h2>
+                <p class="mt-4 text-gray-200">Haz que tu negocio se vea mas solido, mas actual y mas preparado para convertir visitantes en clientes.</p>
+                <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+                    <a href="{% url 'showcase:signup' %}" class="inline-flex items-center justify-center rounded-xl px-8 py-3.5 text-base font-semibold text-white brand-button transition-transform hover:scale-105">Comenzar ahora</a>
+                    <a href="{% url 'showcase:contact' %}" class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-8 py-3.5 text-base font-semibold text-white hover:bg-white/10">Solicitar una demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

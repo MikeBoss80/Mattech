@@ -1,0 +1,81 @@
+{% comment %}
+Componente: Form Field
+Envuelve un field de Django form con label, error, y help text
+
+Parámetros:
+- field: Campo del formulario Django
+- label: Etiqueta personalizada (opcional)
+- help_text: Texto de ayuda (opcional)
+- required_indicator: Mostrar asterisco si es requerido
+- class: Clases CSS adicionales
+
+Uso:
+{% include "components/catalog/form_field.html" with field=form.name %}
+{% include "components/catalog/form_field.html" with field=form.price label="Precio en COP" %}
+{% endcomment %}
+
+<div class="form-field" style="
+    margin-bottom: var(--spacing-lg);
+">
+    {% if field.label %}
+        <label style="
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--form-label-size);
+            font-weight: var(--form-label-weight);
+            color: var(--form-label-color);
+        ">
+            {% if label %}{{ label }}{% else %}{{ field.label }}{% endif %}
+            {% if field.field.required and required_indicator %}
+                <span style="color: var(--color-danger);">*</span>
+            {% endif %}
+        </label>
+    {% endif %}
+    
+    {% comment %} Renderiza el input con clases base {% endcomment %}
+    <div style="position: relative;">
+        {% if field.field.widget.input_type == 'textarea' %}
+            {% include "components/catalog/form_textarea.html" with field=field %}
+        {% elif field.field.widget.input_type == 'checkbox' %}
+            {% include "components/catalog/form_checkbox.html" with field=field %}
+        {% elif field.field.widget.input_type == 'select' %}
+            {% include "components/catalog/form_select.html" with field=field %}
+        {% else %}
+            {% include "components/catalog/form_input.html" with field=field %}
+        {% endif %}
+    </div>
+    
+    {% comment %} Errores {% endcomment %}
+    {% if field.errors %}
+        <ul class="field-errors" style="
+            margin-top: var(--spacing-sm);
+            padding-left: var(--spacing-md);
+            list-style: none;
+        ">
+            {% for error in field.errors %}
+                <li style="
+                    font-size: var(--text-sm);
+                    color: var(--color-danger);
+                    margin-bottom: var(--spacing-xs);
+                    display: flex;
+                    align-items: flex-start;
+                    gap: var(--spacing-sm);
+                ">
+                    <span style="margin-top: 2px;">⚠️</span>
+                    <span>{{ error }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    {% comment %} Help text {% endcomment %}
+    {% if help_text or field.help_text %}
+        <p style="
+            margin-top: var(--spacing-sm);
+            font-size: var(--text-xs);
+            color: var(--color-text-tertiary);
+        ">
+            {% if help_text %}{{ help_text }}{% else %}{{ field.help_text|safe }}{% endif %}
+        </p>
+    {% endif %}
+</div>

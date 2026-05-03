@@ -1,0 +1,157 @@
+﻿{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - CatÃ¡logo{% endblock %}
+
+{% block page_header %}
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--spacing-lg);
+    ">
+        <div>
+            <h1 style="
+                font-size: var(--text-3xl);
+                font-weight: var(--font-bold);
+                margin: 0 0 var(--spacing-sm) 0;
+            ">ðŸ“¦ CatÃ¡logo</h1>
+            <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+                Gestiona tus productos, servicios, inventario y Ã³rdenes de venta
+            </p>
+        </div>
+        
+        {% block header_actions %}
+            {% include "components/catalog/button.html" with text="+ Nuevo Producto" url=add_item_url variant="primary" %}
+            {% include "components/catalog/button.html" with text="+ Orden de Venta" url=add_order_url variant="primary" %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard-grid" style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-lg);
+    ">
+        {% comment %} Stat Cards {% endcomment %}
+        
+        {% include "components/catalog/card.html" with title="CategorÃ­as" subtitle="Activas" %}
+            <div style="
+                font-size: var(--text-3xl);
+                font-weight: var(--font-bold);
+                color: var(--color-primary);
+                margin: var(--spacing-md) 0;
+            ">
+                {{ total_categories }}
+            </div>
+            {% include "components/catalog/button.html" with text="Ver mÃ¡s" url=categories_url variant="ghost" size="sm" %}
+        
+        
+        {% include "components/catalog/card.html" with title="Productos" subtitle="Activos" %}
+            <div style="
+                font-size: var(--text-3xl);
+                font-weight: var(--font-bold);
+                color: var(--color-primary);
+                margin: var(--spacing-md) 0;
+            ">
+                {{ total_items }}
+            </div>
+            {% include "components/catalog/button.html" with text="Ver mÃ¡s" url=items_url variant="ghost" size="sm" %}
+        
+        
+        {% include "components/catalog/card.html" with title="Ã“rdenes" subtitle="Total" %}
+            <div style="
+                font-size: var(--text-3xl);
+                font-weight: var(--font-bold);
+                color: var(--color-primary);
+                margin: var(--spacing-md) 0;
+            ">
+                {{ total_orders }}
+            </div>
+            {% include "components/catalog/button.html" with text="Ver mÃ¡s" url=orders_url variant="ghost" size="sm" %}
+        
+        
+        {% include "components/catalog/card.html" with title="Ã“rdenes Pendientes" subtitle="Por confirmar" %}
+            <div style="
+                font-size: var(--text-3xl);
+                font-weight: var(--font-bold);
+                color: var(--color-warning);
+                margin: var(--spacing-md) 0;
+            ">
+                {{ pending_orders }}
+            </div>
+            {% include "components/catalog/button.html" with text="Ver mÃ¡s" url=orders_url variant="ghost" size="sm" %}
+        
+    </div>
+    
+    {% comment %} Low Stock Alert {% endcomment %}
+    {% if low_stock_items %}
+        <div class="alert alert-warning" style="
+            padding: var(--spacing-lg);
+            background-color: var(--color-warning-light);
+            border: var(--border-width-default) solid var(--color-warning);
+            border-radius: var(--border-radius-lg);
+            margin-top: var(--spacing-lg);
+        ">
+            <h3 style="
+                margin: 0 0 var(--spacing-md) 0;
+                color: #78350f;
+                display: flex;
+                align-items: center;
+                gap: var(--spacing-md);
+            ">
+                âš ï¸ Stock Bajo
+            </h3>
+            <ul style="margin: 0; padding-left: var(--spacing-lg);">
+                {% for item in low_stock_items %}
+                    <li style="color: #78350f; margin-bottom: var(--spacing-sm);">
+                        <strong>{{ item.name }}</strong> - 
+                        Stock: {{ item.stock_quantity }} / MÃ­n: {{ item.low_stock_threshold }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    
+    {% comment %} Recent Orders {% endcomment %}
+    {% if recent_orders %}
+        <div class="recent-orders" style="margin-top: var(--spacing-2xl);">
+            <h2 style="
+                font-size: var(--text-2xl);
+                font-weight: var(--font-semibold);
+                margin-bottom: var(--spacing-lg);
+            ">Ã“rdenes Recientes</h2>
+            
+            <div style="display: grid; gap: var(--spacing-md);">
+                {% for order in recent_orders %}
+                    <div class="order-card" style="
+                        padding: var(--spacing-lg);
+                        border: var(--border-width-default) solid var(--color-border-light);
+                        border-radius: var(--border-radius-lg);
+                        display: grid;
+                        grid-template-columns: 1fr auto;
+                        gap: var(--spacing-lg);
+                        align-items: center;
+                    ">
+                        <div>
+                            <p style="margin: 0; font-weight: var(--font-semibold);">
+                                {{ order.order_number }}
+                            </p>
+                                        <p style="margin: var(--spacing-xs) 0 0 0; color: var(--color-text-tertiary); font-size: var(--text-sm);">
+                                            {{ order.customer_name }} â€¢ ${{ order.total|floatformat:0 }}
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: var(--spacing-md); align-items: center;">
+                            {% include "components/catalog/badge_status.html" with status=order.status %}
+                            {% url 'catalog:order_detail' order.pk as order_detail_url %}
+                            {% include "components/catalog/button.html" with text="Ver" url=order_detail_url variant="ghost" size="sm" %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
+

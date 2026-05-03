@@ -1,0 +1,111 @@
+{% comment %}
+Componente: Table
+Tabla reutilizable con headers y rows
+
+Parámetros:
+- headers: Lista de columnas (strings)
+- rows: Lista de listas con datos
+- actions: Bloque con botones por fila
+- empty_text: Texto cuando está vacía
+
+Uso:
+{% include "components/catalog/table.html" with headers="Nombre,Precio,Estado" %}
+{% endcomment %}
+
+<div class="table-container" style="
+    overflow-x: auto;
+">
+    <table class="table" style="
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-sm);
+    ">
+        {% if headers %}
+            <thead style="
+                background-color: var(--table-header-bg);
+                border-bottom: var(--border-width-2) solid var(--table-border);
+            ">
+                <tr>
+                    {% for header in headers %}
+                        <th style="
+                            padding: var(--table-padding);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--table-header-color);
+                            white-space: nowrap;
+                        ">
+                            {{ header }}
+                        </th>
+                    {% endfor %}
+                    {% if actions %}
+                        <th style="
+                            padding: var(--table-padding);
+                            text-align: center;
+                            font-weight: var(--font-semibold);
+                            color: var(--table-header-color);
+                            width: 100px;
+                        ">
+                            Acciones
+                        </th>
+                    {% endif %}
+                </tr>
+            </thead>
+        {% endif %}
+        
+        <tbody>
+            {% if rows %}
+                {% for row in rows %}
+                    <tr style="
+                        border-bottom: var(--border-width-default) solid var(--table-border);
+                        transition: background-color var(--duration-fast) var(--timing-ease-in-out);
+                    " onmouseover="this.style.backgroundColor='var(--table-row-hover-bg)'" onmouseout="this.style.backgroundColor='transparent'">
+                        {% for cell in row %}
+                            <td style="
+                                padding: var(--table-padding);
+                                color: var(--color-text-primary);
+                            ">
+                                {{ cell|safe }}
+                            </td>
+                        {% endfor %}
+                        {% if actions %}
+                            <td style="
+                                padding: var(--table-padding);
+                                text-align: center;
+                            ">
+                                {{ actions|safe }}
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="{% if headers %}{{ headers|length }}{% else %}1{% endif %}" style="
+                        padding: var(--spacing-3xl) var(--table-padding);
+                        text-align: center;
+                        color: var(--color-text-tertiary);
+                    ">
+                        {% include "components/catalog/empty_state.html" with text="No hay datos" %}
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+.table-container {
+    border-radius: var(--border-radius-lg);
+    border: var(--border-width-default) solid var(--table-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.table {
+    background-color: var(--color-bg-primary);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+</style>

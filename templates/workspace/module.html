@@ -1,0 +1,33 @@
+{% extends 'workspace/base.html' %}
+
+{% block title %}{{ section_title }} - Panel MATTECH{% endblock %}
+
+{% block app_content %}
+<section class="space-y-6">
+    <div class="glass-card rounded-2xl p-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#ff9a84]">{{ section_key }}</p>
+        <h1 class="font-display mt-2 text-3xl text-white">{{ section_title }}</h1>
+        <p class="mt-3 max-w-2xl text-sm text-gray-300">{{ section_description }}</p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <article class="glass-card rounded-2xl p-5">
+            <h2 class="text-sm font-semibold text-white">Estado inicial</h2>
+            <p class="mt-2 text-sm text-gray-300">Esta seccion ya esta lista a nivel de interfaz base para recibir logica y datos reales.</p>
+        </article>
+        <article class="glass-card rounded-2xl p-5">
+            <h2 class="text-sm font-semibold text-white">Accion dominante</h2>
+            <p class="mt-2 text-sm text-gray-300">Cada modulo tendra una accion principal visible para mantener baja friccion.</p>
+        </article>
+        <article class="glass-card rounded-2xl p-5">
+            <h2 class="text-sm font-semibold text-white">Escalabilidad</h2>
+            <p class="mt-2 text-sm text-gray-300">La estructura permite agregar contenido especializado sin romper estilo ni navegacion.</p>
+        </article>
+    </div>
+
+    <div class="glass-card rounded-2xl border-dashed p-6 text-center">
+        <p class="text-sm text-gray-300">No hay contenido operativo todavia en {{ section_title }}.</p>
+        <a href="{{ section_primary_url }}" class="mt-3 inline-flex items-center rounded-xl border border-white/15 px-4 py-2 text-sm text-gray-100 hover:bg-white/10">{{ section_primary_action }}</a>
+    </div>
+</section>
+{% endblock %}

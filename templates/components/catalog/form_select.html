@@ -1,0 +1,49 @@
+{% comment %}
+Componente: Form Select
+Select personalizado para formularios
+
+Uso interno desde form_field.html
+{% endcomment %}
+
+{{ field }}
+
+<style>
+select {
+    display: block;
+    width: 100%;
+    height: var(--form-input-height);
+    padding: var(--form-input-padding);
+    border: var(--border-width-default) solid var(--form-input-border);
+    border-radius: var(--form-input-radius);
+    background-color: var(--form-input-bg);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    transition: border-color var(--duration-fast) var(--timing-ease-in-out),
+                box-shadow var(--duration-fast) var(--timing-ease-in-out);
+    cursor: pointer;
+    box-sizing: border-box;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234b5563' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--spacing-md) center;
+    padding-right: 2.5rem;
+    appearance: none;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--form-input-focus-border);
+    box-shadow: 0 0 0 3px var(--form-input-focus-ring);
+}
+
+select:disabled {
+    background-color: var(--color-gray-100);
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+}
+
+select option {
+    color: var(--color-text-primary);
+    background-color: var(--form-input-bg);
+}
+</style>

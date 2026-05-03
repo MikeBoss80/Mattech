@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Panel - MATTECH{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/dist/output.css' %}">
+    <link rel="stylesheet" href="{% static 'css/workspace.css' %}">
+</head>
+<body>
+<div id="app-backdrop" class="app-backdrop"></div>
+<div id="app-shell" class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar px-4 py-4 lg:px-5">
+        <div class="sidebar-header flex items-center justify-between mt-2 pt-2 gap-4 pb-7">
+            <a href="{% url 'showcase:app_dashboard' %}" class="sidebar-brand-link flex items-center gap-3">
+                <div class="sidebar-brand-logo brand-logo-wrap rounded-xl flex items-center justify-center text-white font-bold">
+                    <img
+                        src="{% static 'images/brand/logo_mattech1.png' %}"
+                        alt="MatTech"
+                        class="brand-logo-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                    >
+                    <span class="brand-logo-fallback">M</span>
+                </div>
+                <div class="brand-text">
+                    <p class="font-display text-lg font-semibold text-white">MATTECH</p>
+                    <p class="text-xs text-gray-400">Workspace</p>
+                </div>
+            </a>
+            <button id="sidebar-toggle-desktop" type="button" class="desktop-only rounded-lg border border-white/10 px-2 py-1 text-xs text-gray-300 hover:bg-white/10">⇔</button>
+        </div>
+
+        <div class="sidebar-business-card glass-card rounded-xl mt-2 p-3 mb-4">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-[#ff9a84]">Negocio actual</p>
+            <p class="business-name mt-2 text-sm font-medium text-white">{% if current_business %}{{ current_business.name }}{% else %}Sin negocio activo{% endif %}</p>
+        </div>
+
+        <nav class="sidebar-nav space-y-4">
+            {% for group in sidebar_groups %}
+                <div class="sidebar-group" data-group-key="{{ group.key }}">
+                    {% if group.label %}
+                        <button type="button" class="sidebar-group-toggle w-full px-2 text-[11px] uppercase tracking-[0.16em] text-gray-500">
+                            <span class="sidebar-group-title">{{ group.label }}</span>
+                            <span class="sidebar-group-chevron">▾</span>
+                        </button>
+                    {% endif %}
+                    <ul class="sidebar-group-items mt-2 space-y-1">
+                        {% for item in group.items %}
+                            <li>
+                                <a href="{{ item.url }}" data-tooltip="{{ item.label }}" aria-label="{{ item.label }}" class="sidebar-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white {% if item.is_active %}sidebar-item-active{% endif %}">
+                                    <span class="sidebar-icon" aria-hidden="true">
+                                        {% if item.icon == 'home' %}
+                                            <i data-lucide="layout-dashboard"></i>
+                                        {% elif item.icon == 'pages' %}
+                                            <i data-lucide="files"></i>
+                                        {% elif item.icon == 'leads' %}
+                                            <i data-lucide="radar"></i>
+                                        {% elif item.icon == 'catalog' %}
+                                            <i data-lucide="package-search"></i>
+                                        {% elif item.icon == 'contacts' %}
+                                            <i data-lucide="contact-round"></i>
+                                        {% elif item.icon == 'analytics' %}
+                                            <i data-lucide="chart-no-axes-combined"></i>
+                                        {% elif item.icon == 'theme' %}
+                                            <i data-lucide="swatch-book"></i>
+                                        {% elif item.icon == 'users' %}
+                                            <i data-lucide="users-round"></i>
+                                        {% elif item.icon == 'domain' %}
+                                            <i data-lucide="globe-lock"></i>
+                                        {% elif item.icon == 'settings' %}
+                                            <i data-lucide="sliders-horizontal"></i>
+                                        {% else %}
+                                            <i data-lucide="app-window"></i>
+                                        {% endif %}
+                                    </span>
+                                    <span class="sidebar-label">{{ item.label }}</span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </nav>
+    </aside>
+
+    <div class="min-w-0">
+        <header class="app-topbar px-4 py-3 sm:px-6">
+            <div class="app-content-wrap flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="sidebar-toggle-mobile" type="button" class="mobile-only rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-gray-300 hover:bg-white/10">☰</button>
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.16em] text-gray-400">Panel MatTech</p>
+                        <p class="text-sm font-medium text-white">{{ section_title }}</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" class="rounded-xl border border-white/10 px-3 py-2 text-xs text-gray-200 hover:bg-white/10">Buscar</button>
+                    <a href="{{ section_primary_url }}" class="brand-button rounded-xl px-3 py-2 text-xs font-semibold text-white">{{ section_primary_action }}</a>
+                    <form method="post" action="{% url 'showcase:logout' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="confirm_logout" value="1">
+                        <input type="hidden" name="next" value="{% url 'showcase:home' %}">
+                        <button type="button" class="js-open-logout-modal rounded-xl border border-white/10 px-3 py-2 text-xs text-gray-200 hover:bg-white/10">Salir</button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <main class="px-4 py-6 sm:px-6 lg:px-8">
+            <div class="app-content-wrap">
+            {% if messages %}
+                <div class="mb-4 space-y-2">
+                    {% for message in messages %}
+                        <div class="glass-card rounded-lg px-3 py-2 text-sm text-gray-100">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block app_content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</div>
+
+{% include 'components/logout_confirm_modal.html' %}
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+    (function () {
+        const sidebar = document.getElementById('app-sidebar');
+        const appShell = document.getElementById('app-shell');
+        const backdrop = document.getElementById('app-backdrop');
+        const mobileToggle = document.getElementById('sidebar-toggle-mobile');
+        const desktopToggle = document.getElementById('sidebar-toggle-desktop');
+        const groupElements = document.querySelectorAll('.sidebar-group[data-group-key]');
+        const storageKey = 'mt.sidebar.collapsed';
+        const groupsStorageKey = 'mt.sidebar.groups.collapsed';
+
+        const syncDesktopCollapseState = function (collapsed) {
+            if (!appShell || !sidebar) {
+                return;
+            }
+            appShell.classList.toggle('sidebar-collapsed', collapsed);
+            sidebar.classList.toggle('collapsed', collapsed);
+        };
+
+        if (window.innerWidth >= 1024 && localStorage.getItem(storageKey) === '1') {
+            syncDesktopCollapseState(true);
+        }
+
+        if (desktopToggle) {
+            desktopToggle.addEventListener('click', function () {
+                const isCollapsed = !sidebar.classList.contains('collapsed');
+                syncDesktopCollapseState(isCollapsed);
+                localStorage.setItem(storageKey, isCollapsed ? '1' : '0');
+            });
+        }
+
+        const saveGroupState = function () {
+            const collapsedGroups = [];
+            groupElements.forEach(function (group) {
+                if (group.classList.contains('collapsed')) {
+                    collapsedGroups.push(group.dataset.groupKey);
+                }
+            });
+            localStorage.setItem(groupsStorageKey, JSON.stringify(collapsedGroups));
+        };
+
+        const loadGroupState = function () {
+            let collapsedGroups = [];
+            try {
+                collapsedGroups = JSON.parse(localStorage.getItem(groupsStorageKey) || '[]');
+            } catch (error) {
+                collapsedGroups = [];
+            }
+
+            groupElements.forEach(function (group) {
+                const key = group.dataset.groupKey;
+                if (collapsedGroups.includes(key)) {
+                    group.classList.add('collapsed');
+                }
+            });
+        };
+
+        groupElements.forEach(function (group) {
+            const toggle = group.querySelector('.sidebar-group-toggle');
+            if (!toggle) {
+                return;
+            }
+
+            toggle.addEventListener('click', function () {
+                group.classList.toggle('collapsed');
+                saveGroupState();
+            });
+        });
+
+        loadGroupState();
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function () {
+                if (window.innerWidth >= 1024) {
+                    const isCollapsed = !sidebar.classList.contains('collapsed');
+                    syncDesktopCollapseState(isCollapsed);
+                    localStorage.setItem(storageKey, isCollapsed ? '1' : '0');
+                    return;
+                }
+                sidebar.classList.toggle('open');
+                backdrop.classList.toggle('open');
+            });
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', function () {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('open');
+            });
+        }
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('open');
+            }
+        });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    })();
+</script>
+</body>
+</html>

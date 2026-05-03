@@ -1,0 +1,271 @@
+﻿{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}Productos{% endblock %}
+
+{% block page_header %}
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--spacing-lg);
+    ">
+        <div>
+            <h1 style="
+                font-size: var(--text-2xl);
+                font-weight: var(--font-bold);
+                margin: 0 0 var(--spacing-sm) 0;
+            ">ðŸ›ï¸ Productos</h1>
+            <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+                Gestiona los productos y servicios de tu negocio
+            </p>
+        </div>
+        
+        {% block header_actions %}
+            {% include "components/catalog/button.html" with text="+ Nuevo Producto" url=add_url variant="primary" %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    {% comment %} Filters {% endcomment %}
+    <div class="filters" style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+    ">
+        <div style="
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            <label style="
+                display: block;
+                font-weight: var(--font-semibold);
+                font-size: var(--text-sm);
+                margin-bottom: var(--spacing-sm);
+                color: var(--color-text-secondary);
+            ">CategorÃ­a</label>
+            <select style="
+                width: 100%;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                background-color: var(--color-bg-primary);
+                font-size: var(--text-sm);
+            ">
+                <option value="">Todas</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div style="
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            <label style="
+                display: block;
+                font-weight: var(--font-semibold);
+                font-size: var(--text-sm);
+                margin-bottom: var(--spacing-sm);
+                color: var(--color-text-secondary);
+            ">Estado</label>
+            <select style="
+                width: 100%;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                background-color: var(--color-bg-primary);
+                font-size: var(--text-sm);
+            ">
+                <option value="">Todos</option>
+                <option value="active">Activos</option>
+                <option value="draft">Borradores</option>
+                <option value="archived">Archivados</option>
+            </select>
+        </div>
+        
+        <div style="
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            <label style="
+                display: block;
+                font-weight: var(--font-semibold);
+                font-size: var(--text-sm);
+                margin-bottom: var(--spacing-sm);
+                color: var(--color-text-secondary);
+            ">Buscar</label>
+            <input type="text" placeholder="Nombre, SKU..." style="
+                width: 100%;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                background-color: var(--color-bg-primary);
+                font-size: var(--text-sm);
+                box-sizing: border-box;
+            " />
+        </div>
+    </div>
+    
+    {% if items %}
+        <div class="responsive-table" style="
+            overflow-x: auto;
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            {% include "components/catalog/table.html" %}
+                <thead style="
+                    background-color: var(--color-bg-secondary);
+                    border-bottom: var(--border-width-default) solid var(--color-border-light);
+                ">
+                    <tr>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Producto</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">CategorÃ­a</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: center;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Stock</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: right;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Precio</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: center;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Estado</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: right;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr style="
+                            border-bottom: var(--border-width-default) solid var(--color-border-light);
+                            transition: background-color var(--duration-base);
+                        " 
+                            onmouseover="this.style.backgroundColor='var(--color-bg-hover)'"
+                            onmouseout="this.style.backgroundColor='transparent'">
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                font-weight: var(--font-semibold);
+                            ">
+                                <div style="display: flex; gap: var(--spacing-md); align-items: center;">
+                                    {% if item.image %}
+                                        <img src="{{ item.image.url }}" alt="{{ item.name }}" style="
+                                            width: 40px;
+                                            height: 40px;
+                                            border-radius: var(--border-radius-md);
+                                            object-fit: cover;
+                                        ">
+                                    {% else %}
+                                        <div style="
+                                            width: 40px;
+                                            height: 40px;
+                                            border-radius: var(--border-radius-md);
+                                            background: var(--color-bg-secondary);
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            color: var(--color-text-tertiary);
+                                        ">ðŸ–¼ï¸</div>
+                                    {% endif %}
+                                    <div>
+                                        <div>{{ item.name }}</div>
+                                        <div style="font-size: var(--text-xs); color: var(--color-text-tertiary);">{{ item.sku }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md);">
+                                {{ item.category.name }}
+                            </td>
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                text-align: center;
+                            ">
+                                <span style="
+                                    padding: var(--spacing-xs) var(--spacing-md);
+                                    background: {% if item.stock_quantity > item.low_stock_threshold %}var(--color-success-light){% else %}var(--color-warning-light){% endif %};
+                                    color: {% if item.stock_quantity > item.low_stock_threshold %}#065f46{% else %}#78350f{% endif %};
+                                    border-radius: var(--border-radius-md);
+                                    font-size: var(--text-sm);
+                                    font-weight: var(--font-semibold);
+                                ">
+                                    {{ item.stock_quantity }} unid.
+                                </span>
+                            </td>
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                text-align: right;
+                                font-weight: var(--font-semibold);
+                            ">
+                                ${{ item.price|floatformat:0 }}
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md); text-align: center;">
+                                {% include "components/catalog/badge_status.html" with status=item.status %}
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md); text-align: right;">
+                                <div style="display: flex; gap: var(--spacing-sm); justify-content: flex-end;">
+                                    {% url 'catalog:item_detail' item.pk as item_detail_url %}
+                                    {% url 'catalog:item_edit' item.pk as item_edit_url %}
+                                    {% include "components/catalog/button.html" with text="Ver" url=item_detail_url variant="ghost" size="sm" %}
+                                    {% include "components/catalog/button.html" with text="Editar" url=item_edit_url variant="ghost" size="sm" %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            
+        </div>
+    {% else %}
+        {% include "components/catalog/empty_state.html" with icon="ðŸ›ï¸" title="Sin productos" text="Crea tu primer producto para comenzar a vender." button_text="Nuevo Producto" button_url=add_url %}
+    {% endif %}
+{% endblock %}
+

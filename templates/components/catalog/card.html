@@ -1,0 +1,83 @@
+{% comment %}
+Componente: Card
+Reutilizable para mostrar contenido en tarjetas
+
+Parámetros:
+- title: Título de la tarjeta
+- subtitle: Subtítulo opcional
+- icon: Ícono opcional (HTML)
+- actions: Botones de acción opcionales (bloque)
+- class: Clases CSS adicionales
+
+Uso:
+{% include "components/catalog/card.html" with title="Mi Tarjeta" %}
+  Contenido
+{% endinclude %}
+{% endcomment %}
+
+<div class="card" style="
+    background-color: var(--card-bg);
+    border: var(--border-width-default) solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: var(--card-radius);
+    padding: var(--card-padding);
+    {% if class %}{{ class }}{% endif %}
+">
+    {% if title or icon %}
+        <div class="card-header" style="
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-lg);
+        ">
+            <div style="flex: 1;">
+                {% if icon %}
+                    <div style="
+                        font-size: var(--text-xl);
+                        margin-bottom: var(--spacing-sm);
+                    ">
+                        {{ icon|safe }}
+                    </div>
+                {% endif %}
+                {% if title %}
+                    <h3 style="
+                        font-size: var(--text-lg);
+                        font-weight: var(--font-semibold);
+                        color: var(--color-text-primary);
+                        margin: 0;
+                    ">
+                        {{ title }}
+                    </h3>
+                {% endif %}
+                {% if subtitle %}
+                    <p style="
+                        font-size: var(--text-sm);
+                        color: var(--color-text-tertiary);
+                        margin: var(--spacing-xs) 0 0 0;
+                    ">
+                        {{ subtitle }}
+                    </p>
+                {% endif %}
+            </div>
+            {% if actions %}
+                <div style="display: flex; gap: var(--spacing-sm);">
+                    {{ actions|safe }}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    <div class="card-body">
+        {{ block.super }}
+    </div>
+</div>
+
+<style>
+.card {
+    transition: box-shadow var(--duration-base) var(--timing-ease-in-out);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+</style>

@@ -1,0 +1,58 @@
+{% comment %}
+Componente: Empty State
+Muestra cuando no hay datos disponibles
+
+Parámetros:
+- icon: Ícono (emoji o HTML)
+- title: Título
+- text: Descripción
+- action_text: Texto del botón CTA
+- action_url: URL del botón CTA
+
+Uso:
+{% include "components/catalog/empty_state.html" with title="Sin productos" text="Crea tu primer producto para empezar" action_text="Crear producto" action_url=add_url %}
+{% endcomment %}
+
+<div class="empty-state" style="
+    text-align: center;
+    padding: var(--spacing-3xl) var(--spacing-lg);
+    color: var(--color-text-tertiary);
+">
+    {% if icon %}
+        <div style="font-size: 3rem; margin-bottom: var(--spacing-lg);">
+            {{ icon|safe }}
+        </div>
+    {% else %}
+        <div style="font-size: 3rem; margin-bottom: var(--spacing-lg);">
+            📦
+        </div>
+    {% endif %}
+    
+    {% if title %}
+        <h3 style="
+            font-size: var(--text-lg);
+            font-weight: var(--font-semibold);
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        ">
+            {{ title }}
+        </h3>
+    {% endif %}
+    
+    {% if text %}
+        <p style="
+            font-size: var(--text-sm);
+            color: var(--color-text-tertiary);
+            margin-bottom: var(--spacing-lg);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        ">
+            {{ text }}
+        </p>
+    {% endif %}
+    
+    {% if action_url and action_text %}
+        {% include "components/catalog/button.html" with text=action_text url=action_url %}
+    {% endif %}
+</div>

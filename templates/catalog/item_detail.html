@@ -1,0 +1,234 @@
+﻿{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block page_header %}
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--spacing-lg);
+    ">
+        <div style="display: flex; align-items: center; gap: var(--spacing-lg); flex: 1;">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}" style="
+                    width: 80px;
+                    height: 80px;
+                    border-radius: var(--border-radius-lg);
+                    object-fit: cover;
+                    border: var(--border-width-default) solid var(--color-border-light);
+                ">
+            {% else %}
+                <div style="
+                    width: 80px;
+                    height: 80px;
+                    border-radius: var(--border-radius-lg);
+                    background: var(--color-bg-secondary);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: var(--text-3xl);
+                ">ðŸ›ï¸</div>
+            {% endif %}
+            
+            <div>
+                <h1 style="
+                    font-size: var(--text-2xl);
+                    font-weight: var(--font-bold);
+                    margin: 0 0 var(--spacing-sm) 0;
+                ">{{ item.name }}</h1>
+                <p style="
+                    font-size: var(--text-sm);
+                    color: var(--color-text-tertiary);
+                    margin: 0 0 var(--spacing-xs) 0;
+                ">
+                    SKU: <strong>{{ item.sku }}</strong>
+                </p>
+                <p style="
+                    font-size: var(--text-sm);
+                    color: var(--color-text-tertiary);
+                    margin: 0;
+                ">
+                    {{ item.category.name }} - {{ item.item_type|upper }}
+                </p>
+            </div>
+        </div>
+        
+        {% block header_actions %}
+            {% include "components/catalog/button.html" with text="Editar" url=edit_url variant="primary" %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="detail-grid" style="
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: var(--spacing-2xl);
+        align-items: start;
+    ">
+        {% comment %} Main Content {% endcomment %}
+        <div style="display: grid; gap: var(--spacing-lg);">
+            {% comment %} Description Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="DescripciÃ³n" %}
+                <p style="
+                    margin: 0;
+                    color: var(--color-text-secondary);
+                    line-height: 1.6;
+                ">
+                    {{ item.description }}
+                </p>
+            
+            
+            {% comment %} Inventory History {% endcomment %}
+            {% if stock_history %}
+                {% include "components/catalog/card.html" with title="Historial de Inventario" %}
+                    <div class="timeline" style="display: grid; gap: var(--spacing-lg);">
+                        {% for entry in stock_history %}
+                            <div style="
+                                display: grid;
+                                grid-template-columns: 60px 1fr;
+                                gap: var(--spacing-md);
+                                padding-bottom: var(--spacing-lg);
+                                border-bottom: var(--border-width-default) solid var(--color-border-light);
+                            ">
+                                <div style="
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 50%;
+                                    background: var(--color-bg-secondary);
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: var(--text-xl);
+                                    color: {% if entry.change > 0 %}var(--color-success){% else %}var(--color-danger){% endif %};
+                                ">
+                                    {% if entry.change > 0 %}ðŸ“ˆ{% else %}ðŸ“‰{% endif %}
+                                </div>
+                                <div>
+                                    <p style="
+                                        margin: 0;
+                                        font-weight: var(--font-semibold);
+                                    ">
+                                        {{ entry.get_movement_type_display }}
+                                    </p>
+                                    <p style="
+                                        margin: var(--spacing-xs) 0 0 0;
+                                        color: var(--color-text-tertiary);
+                                        font-size: var(--text-sm);
+                                    ">
+                                        {{ entry.created_at|date:"d/m/Y H:i" }} -
+                                        {% if entry.movement_type == 'inbound' or entry.movement_type == 'return' or entry.movement_type == 'released' %}
+                                            <span style="color: var(--color-success);">+{{ entry.quantity }}</span>
+                                        {% else %}
+                                            <span style="color: var(--color-danger);">-{{ entry.quantity }}</span>
+                                        {% endif %}
+                                        unidades
+                                    </p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                
+            {% endif %}
+        </div>
+        
+        {% comment %} Sidebar {% endcomment %}
+        <div style="display: grid; gap: var(--spacing-lg);">
+            {% comment %} Pricing Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="ðŸ’° Precio" %}
+                <div style="
+                    display: grid;
+                    grid-template-columns: auto 1fr;
+                    gap: var(--spacing-md);
+                    align-items: center;
+                ">
+                    <span style="
+                        font-size: var(--text-xs);
+                        color: var(--color-text-tertiary);
+                        font-weight: var(--font-semibold);
+                    ">Precio:</span>
+                    <span style="
+                        font-size: var(--text-2xl);
+                        font-weight: var(--font-bold);
+                        color: var(--color-primary);
+                    ">${{ item.price|floatformat:0 }}</span>
+                </div>
+            
+            
+            {% comment %} Stock Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="ðŸ“¦ Stock" %}
+                <div style="display: grid; gap: var(--spacing-md);">
+                    <div style="
+                        padding: var(--spacing-lg);
+                        background: {% if item.stock_quantity > item.low_stock_threshold %}var(--color-success-light){% else %}var(--color-warning-light){% endif %};
+                        border-radius: var(--border-radius-md);
+                        text-align: center;
+                    ">
+                        <div style="
+                            font-size: var(--text-3xl);
+                            font-weight: var(--font-bold);
+                            color: {% if item.stock_quantity > item.low_stock_threshold %}#065f46{% else %}#78350f{% endif %};
+                        ">
+                            {{ item.stock_quantity }}
+                        </div>
+                        <div style="
+                            font-size: var(--text-sm);
+                            color: {% if item.stock_quantity > item.low_stock_threshold %}#065f46{% else %}#78350f{% endif %};
+                            margin-top: var(--spacing-xs);
+                        ">
+                            {{ item.unit }}
+                        </div>
+                    </div>
+                    <div style="padding: var(--spacing-md); background: var(--color-bg-secondary); border-radius: var(--border-radius-md);">
+                        <p style="
+                            margin: 0 0 var(--spacing-xs) 0;
+                            font-size: var(--text-xs);
+                            color: var(--color-text-tertiary);
+                            font-weight: var(--font-semibold);
+                        ">Stock MÃ­nimo:</p>
+                        <p style="
+                            margin: 0;
+                            font-size: var(--text-lg);
+                            font-weight: var(--font-semibold);
+                        ">
+                            {{ item.low_stock_threshold }}
+                        </p>
+                    </div>
+                </div>
+            
+            
+            {% comment %} Status Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="Estado" %}
+                <div style="text-align: center;">
+                    {% include "components/catalog/badge_status.html" with status=item.status %}
+                </div>
+            
+            
+            {% comment %} Info Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="â„¹ï¸ Info" %}
+                <div style="display: grid; gap: var(--spacing-md); font-size: var(--text-sm);">
+                    <div>
+                        <p style="
+                            margin: 0 0 var(--spacing-xs) 0;
+                            color: var(--color-text-tertiary);
+                            font-weight: var(--font-semibold);
+                        ">Creado:</p>
+                        <p style="margin: 0;">{{ item.created_at|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    <div>
+                        <p style="
+                            margin: 0 0 var(--spacing-xs) 0;
+                            color: var(--color-text-tertiary);
+                            font-weight: var(--font-semibold);
+                        ">Actualizado:</p>
+                        <p style="margin: 0;">{{ item.updated_at|date:"d/m/Y H:i" }}</p>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+{% endblock %}
+

@@ -1,0 +1,131 @@
+{% comment %}
+Componente: Button
+Botón reutilizable con múltiples variantes
+
+Parámetros:
+- text: Texto del botón
+- variant: 'primary', 'secondary', 'danger', 'ghost'
+- size: 'sm', 'md', 'lg'
+- icon: Ícono (HTML)
+- url: Si es un link
+- href: Alternativa a url
+- disabled: Deshabilitar
+- type: 'button', 'submit', 'reset'
+- class: Clases adicionales
+
+Uso:
+{% include "components/catalog/button.html" with text="Guardar" variant="primary" type="submit" %}
+{% include "components/catalog/button.html" with text="Eliminar" variant="danger" url="/delete/" %}
+{% endcomment %}
+
+{% if url or href %}
+    <a href="{{ url|default:href }}" class="btn btn-{{ variant|default:'primary' }} btn-{{ size|default:'md' }}" {% if class %}{{ class }}{% endif %}>
+        {% if icon %}{{ icon|safe }}{% endif %}
+        {{ text }}
+    </a>
+{% else %}
+    <button
+        type="{{ type|default:'button' }}"
+        class="btn btn-{{ variant|default:'primary' }} btn-{{ size|default:'md' }}"
+        {% if disabled %}disabled{% endif %}
+        {% if class %}{{ class }}{% endif %}
+    >
+        {% if icon %}{{ icon|safe }}{% endif %}
+        {{ text }}
+    </button>
+{% endif %}
+
+<style>
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--btn-padding-md);
+    border: var(--border-width-default) solid transparent;
+    border-radius: var(--btn-radius);
+    font-weight: var(--btn-font-weight);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--btn-duration) var(--timing-ease-in-out);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+}
+
+/* Primary variant */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* Secondary variant */
+.btn-secondary {
+    background-color: var(--color-gray-200);
+    color: var(--color-text-primary);
+    border-color: var(--color-gray-200);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-gray-300);
+    border-color: var(--color-gray-300);
+}
+
+/* Danger variant */
+.btn-danger {
+    background-color: var(--color-danger);
+    color: white;
+    border-color: var(--color-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    box-shadow: var(--shadow-md);
+}
+
+/* Ghost variant */
+.btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border-color: var(--color-border-light);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-gray-100);
+    border-color: var(--color-text-secondary);
+}
+
+/* Sizes */
+.btn-sm {
+    padding: var(--btn-padding-sm);
+    font-size: var(--text-xs);
+}
+
+.btn-lg {
+    padding: var(--btn-padding-lg);
+    font-size: var(--text-base);
+}
+
+/* Disabled state */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Focus ring */
+.btn:focus-visible {
+    box-shadow: 0 0 0 var(--focus-outline-width) var(--focus-outline-color);
+}
+</style>

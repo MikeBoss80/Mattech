@@ -1,0 +1,298 @@
+{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Editar{% else %}Nueva{% endif %} Orden{% endblock %}
+
+{% block page_header %}
+    <div>
+        <h1 style="
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin: 0 0 var(--spacing-sm) 0;
+        ">
+            {% if form.instance.pk %}✏️ Editar{% else %}➕ Nueva{% endif %} Orden
+        </h1>
+        <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+            {% if form.instance.pk %}
+                Actualiza la orden "{{ form.instance.order_number }}"
+            {% else %}
+                Crear una nueva orden de venta
+            {% endif %}
+        </p>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <form method="post" enctype="multipart/form-data" style="display: grid; gap: var(--spacing-2xl);">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger" style="
+                padding: var(--spacing-lg);
+                background-color: var(--color-danger-light);
+                border: var(--border-width-default) solid var(--color-danger);
+                border-radius: var(--border-radius-md);
+                color: #7f1d1d;
+            ">
+                <p style="margin: 0; font-weight: var(--font-semibold);">❌ Errores en el formulario:</p>
+                {% for error in form.non_field_errors %}
+                    <p style="margin: var(--spacing-sm) 0 0 0;">• {{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% comment %} Basic Info {% endcomment %}
+        <div class="form-card" style="
+            background: var(--color-bg-primary);
+            border: var(--border-width-default) solid var(--color-border-light);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-2xl);
+        ">
+            <h2 style="
+                font-size: var(--text-xl);
+                font-weight: var(--font-semibold);
+                margin: 0 0 var(--spacing-lg) 0;
+            ">📝 Información General</h2>
+            
+            <div style="display: grid; gap: var(--spacing-lg);">
+                {% include "components/catalog/form_field.html" with field=form.customer_name %}
+                {% include "components/catalog/form_field.html" with field=form.customer_email %}
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    {% include "components/catalog/form_field.html" with field=form.order_date %}
+                    {% include "components/catalog/form_field.html" with field=form.due_date %}
+                </div>
+                
+                {% include "components/catalog/form_field.html" with field=form.notes %}
+            </div>
+        </div>
+        
+        {% comment %} Line Items {% endcomment %}
+        <div class="form-card" style="
+            background: var(--color-bg-primary);
+            border: var(--border-width-default) solid var(--color-border-light);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-2xl);
+        ">
+            <h2 style="
+                font-size: var(--text-xl);
+                font-weight: var(--font-semibold);
+                margin: 0 0 var(--spacing-lg) 0;
+            ">📦 Líneas de Producto</h2>
+            
+            <div id="line-items-container" style="display: grid; gap: var(--spacing-lg);">
+                {{ line_items_formset.management_form }}
+                
+                {% for line_form in line_items_formset %}
+                    <div class="line-item" style="
+                        padding: var(--spacing-lg);
+                        background: var(--color-bg-secondary);
+                        border: var(--border-width-default) solid var(--color-border-light);
+                        border-radius: var(--border-radius-md);
+                    ">
+                        {{ line_form.id }}
+                        
+                        <div style="display: grid; grid-template-columns: 1fr auto; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                            {% include "components/catalog/form_field.html" with field=line_form.item %}
+                            
+                            {% if line_form.DELETE %}
+                                <div style="display: flex; align-items: flex-end;">
+                                    {% include "components/catalog/button.html" with text="❌" variant="danger" size="sm" type="button" %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                            {% include "components/catalog/form_field.html" with field=line_form.quantity %}
+                            {% include "components/catalog/form_field.html" with field=line_form.unit_price %}
+                        </div>
+                        
+                        {% if line_form.non_form_errors %}
+                            <div style="
+                                padding: var(--spacing-md);
+                                background: var(--color-danger-light);
+                                border: var(--border-width-default) solid var(--color-danger);
+                                border-radius: var(--border-radius-md);
+                                color: #7f1d1d;
+                                margin-top: var(--spacing-md);
+                            ">
+                                {% for error in line_form.non_form_errors %}
+                                    <p style="margin: 0;">• {{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div style="margin-top: var(--spacing-lg);">
+                <button id="add-line-btn" type="button" class="btn btn-secondary" style="
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--spacing-sm);
+                    padding: var(--btn-padding-md);
+                    border: var(--border-width-default) solid transparent;
+                    border-radius: var(--btn-radius);
+                    font-weight: var(--btn-font-weight);
+                    font-size: var(--text-sm);
+                    cursor: pointer;
+                    background-color: var(--color-gray-200);
+                    color: var(--color-text-primary);
+                    border-color: var(--color-gray-200);
+                ">+ Agregar Línea</button>
+            </div>
+        </div>
+        
+        {% comment %} Summary & Status {% endcomment %}
+        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 350px; gap: var(--spacing-2xl);">
+            <div></div>
+            
+            <div style="display: grid; gap: var(--spacing-lg);">
+                {% comment %} Totals {% endcomment %}
+                <div class="summary-card" style="
+                    background: var(--color-bg-primary);
+                    border: var(--border-width-default) solid var(--color-border-light);
+                    border-radius: var(--border-radius-lg);
+                    padding: var(--spacing-lg);
+                ">
+                    <div style="display: grid; gap: var(--spacing-md);">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); align-items: center;">
+                            <span style="color: var(--color-text-secondary);">Subtotal:</span>
+                            <span style="text-align: right; font-weight: var(--font-semibold);" id="subtotal">$0</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); align-items: center;">
+                            <span style="color: var(--color-text-secondary);">Impuestos:</span>
+                            <span style="text-align: right; font-weight: var(--font-semibold);" id="tax">$0</span>
+                        </div>
+                        <hr style="border: none; border-top: var(--border-width-default) solid var(--color-border-light); margin: var(--spacing-sm) 0;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); align-items: center;">
+                            <span style="font-weight: var(--font-semibold);">Total:</span>
+                            <span style="
+                                text-align: right;
+                                font-size: var(--text-xl);
+                                font-weight: var(--font-bold);
+                                color: var(--color-primary);
+                            " id="total">$0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                {% comment %} Status {% endcomment %}
+                <div class="status-card" style="
+                    background: var(--color-bg-primary);
+                    border: var(--border-width-default) solid var(--color-border-light);
+                    border-radius: var(--border-radius-lg);
+                    padding: var(--spacing-lg);
+                ">
+                    {% include "components/catalog/form_field.html" with field=form.status %}
+                </div>
+            </div>
+        </div>
+        
+        {% comment %} Form Actions {% endcomment %}
+        <div class="form-actions" style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            padding: var(--spacing-lg);
+            border-top: var(--border-width-default) solid var(--color-border-light);
+        ">
+            {% include "components/catalog/button.html" with text="Guardar Orden" type="submit" variant="primary" %}
+            {% include "components/catalog/button.html" with text="Cancelar" url=back_url variant="secondary" %}
+        </div>
+    </form>
+    
+    {% comment %} Delete Button (only for edit) {% endcomment %}
+    {% if form.instance.pk %}
+        <div class="delete-section" style="
+            text-align: center;
+            padding: var(--spacing-lg);
+        ">
+            <p style="
+                color: var(--color-text-tertiary);
+                margin-bottom: var(--spacing-md);
+                font-size: var(--text-sm);
+            ">
+                ¿Necesitas eliminar esta orden?
+            </p>
+            {% include "components/catalog/button.html" with text="Eliminar Orden" url=delete_url variant="danger" size="sm" %}
+        </div>
+    {% endif %}
+    
+    <script>
+        // Formset management: add new line items dinamically
+        document.addEventListener('DOMContentLoaded', function() {
+            const addLineBtn = document.getElementById('add-line-btn');
+            const container = document.getElementById('line-items-container');
+            
+            addLineBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Encontrar el management form
+                const totalFormsInput = container.querySelector('[id$="-TOTAL_FORMS"]');
+                if (!totalFormsInput) return;
+                
+                const currentCount = parseInt(totalFormsInput.value);
+                const newCount = currentCount + 1;
+                
+                // Clonar la última línea que no esté oculta
+                const lastLineItem = container.querySelector('.line-item:last-of-type');
+                if (lastLineItem) {
+                    const newLineItem = lastLineItem.cloneNode(true);
+                    
+                    // Limpiar valores del clon
+                    newLineItem.querySelectorAll('input[type="text"], input[type="number"], select').forEach(field => {
+                        field.value = '';
+                    });
+                    
+                    // Actualizar IDs y nombres con el nuevo número
+                    const prefix = totalFormsInput.id.replace('-TOTAL_FORMS', '');
+                    newLineItem.querySelectorAll('input, select, label').forEach(elem => {
+                        if (elem.name) elem.name = elem.name.replace(`${prefix}-${currentCount}-`, `${prefix}-${newCount}-`);
+                        if (elem.id) elem.id = elem.id.replace(`${prefix}-${currentCount}-`, `${prefix}-${newCount}-`);
+                        if (elem.htmlFor) elem.htmlFor = elem.htmlFor.replace(`${prefix}-${currentCount}-`, `${prefix}-${newCount}-`);
+                    });
+                    
+                    container.appendChild(newLineItem);
+                }
+                
+                // Actualizar total de forms
+                totalFormsInput.value = newCount;
+                
+                // Recalcular totales
+                calculateTotals();
+            });
+            
+            // Calculate totals based on line items
+            function calculateTotals() {
+                let subtotal = 0;
+                let tax = 0;
+                
+                document.querySelectorAll('.line-item').forEach(item => {
+                    const qty = parseFloat(item.querySelector('[name$="-quantity"]')?.value || 0);
+                    const price = parseFloat(item.querySelector('[name$="-unit_price"]')?.value || 0);
+                    const lineTotal = qty * price;
+                    subtotal += lineTotal;
+                });
+                
+                // TODO: Implementar cálculo de impuestos según región/regla
+                tax = 0;
+                const total = subtotal + tax;
+                
+                document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(0);
+                document.getElementById('tax').textContent = '$' + tax.toFixed(0);
+                document.getElementById('total').textContent = '$' + total.toFixed(0);
+            }
+            
+            // Escuchar cambios en campos numéricos
+            document.querySelectorAll('[name$="-quantity"], [name$="-unit_price"]').forEach(field => {
+                field.addEventListener('change', calculateTotals);
+                field.addEventListener('keyup', calculateTotals);
+            });
+            
+            // Calcular al cargar (o recargar el formset)
+            calculateTotals();
+        });
+    </script>
+{% endblock %}

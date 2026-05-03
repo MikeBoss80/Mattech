@@ -1,0 +1,27 @@
+{
+  "name": "mattech-platform",
+  "version": "1.0.0",
+  "description": "MatTech Multi-Tenant Platform - Professional Frontend Build",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./static/css/src/input.css -o ./static/css/dist/output.css --watch",
+    "build": "tailwindcss -i ./static/css/src/input.css -o ./static/css/dist/output.css --minify",
+    "build:prod": "cross-env NODE_ENV=production npm run build"
+  },
+  "keywords": [
+    "django",
+    "tailwindcss",
+    "multi-tenant"
+  ],
+  "author": "MatTech Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.19",
+    "autoprefixer": "^10.4.16",
+    "cross-env": "^7.0.3",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0"
+  }
+}

@@ -1,0 +1,231 @@
+{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Producto{% endblock %}
+
+{% block page_header %}
+    <div>
+        <h1 style="
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin: 0 0 var(--spacing-sm) 0;
+        ">
+            {% if form.instance.pk %}✏️ Editar{% else %}➕ Nuevo{% endif %} Producto
+        </h1>
+        <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+            {% if form.instance.pk %}
+                Actualiza los datos del producto "{{ form.instance.name }}"
+            {% else %}
+                Crear un nuevo producto para tu catálogo
+            {% endif %}
+        </p>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="form-container" style="
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: var(--spacing-2xl);
+        align-items: start;
+    ">
+        {% comment %} Main Form {% endcomment %}
+        <div class="form-card" style="
+            background: var(--color-bg-primary);
+            border: var(--border-width-default) solid var(--color-border-light);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-2xl);
+        ">
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger" style="
+                    padding: var(--spacing-lg);
+                    background-color: var(--color-danger-light);
+                    border: var(--border-width-default) solid var(--color-danger);
+                    border-radius: var(--border-radius-md);
+                    color: #7f1d1d;
+                    margin-bottom: var(--spacing-lg);
+                ">
+                    <p style="margin: 0; font-weight: var(--font-semibold);">❌ Errores en el formulario:</p>
+                    {% for error in form.non_field_errors %}
+                        <p style="margin: var(--spacing-sm) 0 0 0;">• {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <form method="post" enctype="multipart/form-data" style="display: grid; gap: var(--spacing-lg);">
+                {% csrf_token %}
+                
+                {% comment %} Basic Info {% endcomment %}
+                <div class="section">
+                    <h3 style="
+                        font-size: var(--text-lg);
+                        font-weight: var(--font-semibold);
+                        margin-bottom: var(--spacing-lg);
+                    ">📋 Información Básica</h3>
+                    
+                    {% include "components/catalog/form_field.html" with field=form.name %}
+                    {% include "components/catalog/form_field.html" with field=form.description %}
+                    {% include "components/catalog/form_field.html" with field=form.sku %}
+                </div>
+                
+                {% comment %} Category & Pricing {% endcomment %}
+                <div class="section">
+                    <h3 style="
+                        font-size: var(--text-lg);
+                        font-weight: var(--font-semibold);
+                        margin-bottom: var(--spacing-lg);
+                    ">💰 Categoría y Precio</h3>
+                    
+                    {% include "components/catalog/form_field.html" with field=form.category %}
+                    {% include "components/catalog/form_field.html" with field=form.price %}
+                    {% include "components/catalog/form_field.html" with field=form.item_type %}
+                </div>
+                
+                {% comment %} Inventory {% endcomment %}
+                <div class="section">
+                    <h3 style="
+                        font-size: var(--text-lg);
+                        font-weight: var(--font-semibold);
+                        margin-bottom: var(--spacing-lg);
+                    ">📦 Inventario</h3>
+                    
+                    {% include "components/catalog/form_field.html" with field=form.stock_quantity %}
+                    {% include "components/catalog/form_field.html" with field=form.low_stock_threshold %}
+                    {% include "components/catalog/form_field.html" with field=form.unit %}
+                </div>
+                
+                {% comment %} Status {% endcomment %}
+                <div class="section">
+                    {% include "components/catalog/form_field.html" with field=form.status %}
+                </div>
+                
+                {% comment %} Form Actions {% endcomment %}
+                <div class="form-actions" style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: var(--spacing-md);
+                    margin-top: var(--spacing-2xl);
+                    padding-top: var(--spacing-lg);
+                    border-top: var(--border-width-default) solid var(--color-border-light);
+                ">
+                    {% include "components/catalog/button.html" with text="Guardar" type="submit" variant="primary" %}
+                    {% include "components/catalog/button.html" with text="Cancelar" url=back_url variant="secondary" %}
+                </div>
+            </form>
+        </div>
+        
+        {% comment %} Sidebar {% endcomment %}
+        <div class="sidebar" style="
+            display: grid;
+            gap: var(--spacing-lg);
+        ">
+            {% comment %} Image Upload {% endcomment %}
+            <div class="image-card" style="
+                background: var(--color-bg-primary);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-lg);
+                padding: var(--spacing-lg);
+            ">
+                <h3 style="
+                    font-size: var(--text-md);
+                    font-weight: var(--font-semibold);
+                    margin: 0 0 var(--spacing-md) 0;
+                ">📷 Imagen</h3>
+                
+                {% if form.image.value %}
+                    <div style="
+                        width: 100%;
+                        aspect-ratio: 1;
+                        background: var(--color-bg-secondary);
+                        border-radius: var(--border-radius-md);
+                        overflow: hidden;
+                        margin-bottom: var(--spacing-md);
+                    ">
+                        <img src="{{ form.image.value.url }}" alt="Producto" style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        ">
+                    </div>
+                    <p style="
+                        font-size: var(--text-xs);
+                        color: var(--color-text-tertiary);
+                        margin: 0 0 var(--spacing-md) 0;
+                    ">
+                        <a href="{{ form.image.value.url }}" target="_blank" style="color: var(--color-primary);">
+                            Ver imagen actual
+                        </a>
+                    </p>
+                {% endif %}
+                
+                <label style="
+                    display: block;
+                    padding: var(--spacing-lg);
+                    background: var(--color-bg-secondary);
+                    border: var(--border-width-dashed) dashed var(--color-border-light);
+                    border-radius: var(--border-radius-md);
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all var(--duration-base);
+                ">
+                    <input type="file" accept="image/*" style="display: none;" name="image">
+                    <p style="
+                        margin: 0;
+                        font-size: var(--text-sm);
+                        color: var(--color-text-secondary);
+                    ">
+                        📁 Selecciona una imagen<br>
+                        <span style="font-size: var(--text-xs); color: var(--color-text-tertiary);">
+                            JPG, PNG (máx 5MB)
+                        </span>
+                    </p>
+                </label>
+            </div>
+            
+            {% comment %} Help Info {% endcomment %}
+            <div class="help-card" style="
+                background: var(--color-info-light);
+                border: var(--border-width-default) solid var(--color-info);
+                border-radius: var(--border-radius-lg);
+                padding: var(--spacing-lg);
+            ">
+                <h4 style="
+                    font-size: var(--text-sm);
+                    font-weight: var(--font-semibold);
+                    color: #1e40af;
+                    margin: 0 0 var(--spacing-sm) 0;
+                ">💡 Consejos</h4>
+                <ul style="
+                    margin: 0;
+                    padding-left: var(--spacing-lg);
+                    font-size: var(--text-xs);
+                    color: #1e40af;
+                ">
+                    <li>Usa SKU únicos para cada producto</li>
+                    <li>El stock mínimo dispara alertas</li>
+                    <li>Status "Borrador" = no visible en ventas</li>
+                    <li>La imagen mejora las ventas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    {% comment %} Delete Button (only for edit) {% endcomment %}
+    {% if form.instance.pk %}
+        <div class="delete-section" style="
+            max-width: 600px;
+            margin: var(--spacing-3xl) auto 0;
+            text-align: center;
+            padding: var(--spacing-lg);
+        ">
+            <p style="
+                color: var(--color-text-tertiary);
+                margin-bottom: var(--spacing-md);
+                font-size: var(--text-sm);
+            ">
+                ¿Necesitas eliminar este producto?
+            </p>
+            {% include "components/catalog/button.html" with text="Eliminar Producto" url=delete_url variant="danger" size="sm" %}
+        </div>
+    {% endif %}
+{% endblock %}

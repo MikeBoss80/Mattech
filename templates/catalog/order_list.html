@@ -1,0 +1,271 @@
+﻿{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}Ã“rdenes de Venta{% endblock %}
+
+{% block page_header %}
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--spacing-lg);
+    ">
+        <div>
+            <h1 style="
+                font-size: var(--text-2xl);
+                font-weight: var(--font-bold);
+                margin: 0 0 var(--spacing-sm) 0;
+            ">ðŸ“‹ Ã“rdenes de Venta</h1>
+            <p style="font-size: var(--text-sm); color: var(--color-text-tertiary); margin: 0;">
+                Gestiona todas tus Ã³rdenes, cotizaciones y entregas
+            </p>
+        </div>
+        
+        {% block header_actions %}
+            {% include "components/catalog/button.html" with text="+ Nueva Orden" url=add_url variant="primary" %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    {% comment %} Filters {% endcomment %}
+    <div class="filters" style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+    ">
+        <div style="
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            <label style="
+                display: block;
+                font-weight: var(--font-semibold);
+                font-size: var(--text-sm);
+                margin-bottom: var(--spacing-sm);
+                color: var(--color-text-secondary);
+            ">Estado</label>
+            <select style="
+                width: 100%;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                background-color: var(--color-bg-primary);
+                font-size: var(--text-sm);
+            ">
+                <option value="">Todos</option>
+                <option value="draft">Borradores</option>
+                <option value="confirmed">Confirmadas</option>
+                <option value="paid">Pagadas</option>
+                <option value="fulfilled">Entregadas</option>
+                <option value="cancelled">Canceladas</option>
+            </select>
+        </div>
+        
+        <div style="
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            <label style="
+                display: block;
+                font-weight: var(--font-semibold);
+                font-size: var(--text-sm);
+                margin-bottom: var(--spacing-sm);
+                color: var(--color-text-secondary);
+            ">PerÃ­odo</label>
+            <select style="
+                width: 100%;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                background-color: var(--color-bg-primary);
+                font-size: var(--text-sm);
+            ">
+                <option value="">Todos</option>
+                <option value="today">Hoy</option>
+                <option value="week">Esta semana</option>
+                <option value="month">Este mes</option>
+                <option value="quarter">Este trimestre</option>
+            </select>
+        </div>
+        
+        <div style="
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            <label style="
+                display: block;
+                font-weight: var(--font-semibold);
+                font-size: var(--text-sm);
+                margin-bottom: var(--spacing-sm);
+                color: var(--color-text-secondary);
+            ">Buscar</label>
+            <input type="text" placeholder="NÂº Orden, cliente..." style="
+                width: 100%;
+                padding: var(--spacing-sm) var(--spacing-md);
+                border: var(--border-width-default) solid var(--color-border-light);
+                border-radius: var(--border-radius-md);
+                background-color: var(--color-bg-primary);
+                font-size: var(--text-sm);
+                box-sizing: border-box;
+            " />
+        </div>
+    </div>
+    
+    {% if orders %}
+        <div class="responsive-table" style="
+            overflow-x: auto;
+            border-radius: var(--border-radius-lg);
+            border: var(--border-width-default) solid var(--color-border-light);
+        ">
+            {% include "components/catalog/table.html" %}
+                <thead style="
+                    background-color: var(--color-bg-secondary);
+                    border-bottom: var(--border-width-default) solid var(--color-border-light);
+                ">
+                    <tr>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">NÂº Orden</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: left;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Cliente</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: center;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">LÃ­neas</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: right;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Total</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: center;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Estado</th>
+                        <th style="
+                            padding: var(--spacing-md);
+                            text-align: right;
+                            font-weight: var(--font-semibold);
+                            color: var(--color-text-secondary);
+                            position: sticky;
+                            top: 0;
+                        ">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr style="
+                            border-bottom: var(--border-width-default) solid var(--color-border-light);
+                            transition: background-color var(--duration-base);
+                        " 
+                            onmouseover="this.style.backgroundColor='var(--color-bg-hover)'"
+                            onmouseout="this.style.backgroundColor='transparent'">
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                font-weight: var(--font-semibold);
+                            ">
+                                {{ order.order_number }}
+                            </td>
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                color: var(--color-text-secondary);
+                            ">
+                                {{ order.customer_name }}
+                            </td>
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                text-align: center;
+                            ">
+                                {{ order.lines.count }}
+                            </td>
+                            
+                            <td style="
+                                padding: var(--spacing-md);
+                                text-align: right;
+                                font-weight: var(--font-semibold);
+                            ">
+                                ${{ order.total|floatformat:0 }}
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md); text-align: center;">
+                                {% include "components/catalog/badge_status.html" with status=order.status %}
+                            </td>
+                            
+                            <td style="padding: var(--spacing-md); text-align: right;">
+                                <div style="display: flex; gap: var(--spacing-sm); justify-content: flex-end;">
+                                    {% url 'catalog:order_detail' order.pk as order_detail_url %}
+                                    {% url 'catalog:order_edit' order.pk as order_edit_url %}
+                                    {% include "components/catalog/button.html" with text="Ver" url=order_detail_url variant="ghost" size="sm" %}
+                                    {% include "components/catalog/button.html" with text="Editar" url=order_edit_url variant="ghost" size="sm" %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            
+        </div>
+        
+        {% comment %} Pagination {% endcomment %}
+        {% if is_paginated %}
+            <div class="pagination" style="
+                display: flex;
+                justify-content: center;
+                gap: var(--spacing-md);
+                margin-top: var(--spacing-2xl);
+            ">
+                {% if page_obj.has_previous %}
+                    {% include "components/catalog/button.html" with text="â† Anterior" url=page_obj.previous_page_number variant="secondary" size="sm" %}
+                {% endif %}
+                
+                <span style="
+                    padding: var(--spacing-md) var(--spacing-lg);
+                    background: var(--color-bg-secondary);
+                    border-radius: var(--border-radius-md);
+                    font-size: var(--text-sm);
+                ">
+                    PÃ¡gina {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                </span>
+                
+                {% if page_obj.has_next %}
+                    {% include "components/catalog/button.html" with text="Siguiente â†’" url=page_obj.next_page_number variant="secondary" size="sm" %}
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        {% include "components/catalog/empty_state.html" with icon="ðŸ“‹" title="Sin Ã³rdenes" text="Crea tu primera orden de venta." button_text="Nueva Orden" button_url=add_url %}
+    {% endif %}
+{% endblock %}
+

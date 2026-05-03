@@ -1,0 +1,21 @@
+<section class="py-20 {% if section.custom_css_class %}{{ section.custom_css_class }}{% endif %}"
+         {% if section.background_color %}style="background-color: {{ section.background_color }};"{% endif %}>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if section.content.title %}
+        <h2 class="text-3xl font-bold text-center mb-12">
+            {{ section.content.title }}
+        </h2>
+        {% endif %}
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for image in section.content.images %}
+            <div class="aspect-w-16 aspect-h-9">
+                <img src="{{ image.url }}" 
+                     alt="{{ image.alt|default:'' }}"
+                     class="w-full h-64 object-cover rounded-lg shadow-lg">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

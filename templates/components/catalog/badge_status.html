@@ -1,0 +1,73 @@
+{% comment %}
+Componente: Badge de Estado
+Muestra status con color codificado
+
+Parámetros:
+- status: 'draft', 'active', 'archived', 'confirmed', 'paid', 'fulfilled', 'cancelled'
+- text: Texto a mostrar (si no se proporciona, usa display del status)
+- size: 'sm', 'md' (default)
+
+Uso:
+{% include "components/catalog/badge_status.html" with status="active" %}
+{% include "components/catalog/badge_status.html" with status="paid" text="Pagado" %}
+{% endcomment %}
+
+{% load catalog_tags %}
+
+{% if status %}
+    <span class="badge badge-{{ status }}" style="
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        padding: {% if size == 'sm' %}var(--spacing-xs) var(--spacing-sm){% else %}var(--spacing-sm) var(--spacing-md){% endif %};
+        border-radius: var(--border-radius-md);
+        font-size: {% if size == 'sm' %}var(--text-xs){% else %}var(--text-sm){% endif %};
+        font-weight: var(--font-medium);
+        white-space: nowrap;
+        background-color: var(--badge-{{ status }}-bg);
+        color: var(--badge-{{ status }}-color);
+    ">
+        {% comment %} Ícono por tipo de estado {% endcomment %}
+        <span style="font-size: 0.875em;">
+            {% if status == 'draft' %}📝
+            {% elif status == 'active' %}✓
+            {% elif status == 'archived' %}🗂️
+            {% elif status == 'confirmed' %}📋
+            {% elif status == 'paid' %}💳
+            {% elif status == 'fulfilled' %}📦
+            {% elif status == 'cancelled' %}✕
+            {% else %}●{% endif %}
+        </span>
+        {{ text|default:status|title }}
+    </span>
+{% endif %}
+
+<style>
+.badge {
+    transition: all var(--duration-fast) var(--timing-ease-in-out);
+}
+
+.badge-draft {
+    border: var(--border-width-default) solid #d1d5db;
+}
+
+.badge-active {
+    border: var(--border-width-default) solid #d1fae5;
+}
+
+.badge-confirmed {
+    border: var(--border-width-default) solid #dbeafe;
+}
+
+.badge-paid {
+    border: var(--border-width-default) solid #dcfce7;
+}
+
+.badge-fulfilled {
+    border: var(--border-width-default) solid #d1fae5;
+}
+
+.badge-cancelled {
+    border: var(--border-width-default) solid #fee2e2;
+}
+</style>

@@ -1,0 +1,280 @@
+﻿{% extends "catalog/base.html" %}
+{% load static %}
+
+{% block title %}Orden {{ order.order_number }}{% endblock %}
+
+{% block page_header %}
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: var(--spacing-lg);
+    ">
+        <div>
+            <h1 style="
+                font-size: var(--text-2xl);
+                font-weight: var(--font-bold);
+                margin: 0 0 var(--spacing-sm) 0;
+            ">{{ order.order_number }}</h1>
+            <p style="
+                font-size: var(--text-sm);
+                color: var(--color-text-tertiary);
+                margin: 0 0 var(--spacing-xs) 0;
+            ">
+                Cliente: <strong>{{ order.customer_name }}</strong>
+            </p>
+            <p style="
+                font-size: var(--text-sm);
+                color: var(--color-text-tertiary);
+                margin: 0;
+            ">
+                Creada: {{ order.order_date|date:"d/m/Y H:i" }}
+            </p>
+        </div>
+        
+        {% block header_actions %}
+            {% include "components/catalog/button.html" with text="Editar" url=edit_url variant="primary" %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="detail-grid" style="
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: var(--spacing-2xl);
+        align-items: start;
+    ">
+        {% comment %} Main Content {% endcomment %}
+        <div style="display: grid; gap: var(--spacing-lg);">
+            
+            {% comment %} Line Items {% endcomment %}
+            {% if order.lines.all %}
+                {% include "components/catalog/card.html" with title="ðŸ“¦ Productos" %}
+                    <div style="overflow-x: auto;">
+                        <table style="
+                            width: 100%;
+                            border-collapse: collapse;
+                        ">
+                            <thead>
+                                <tr style="border-bottom: var(--border-width-default) solid var(--color-border-light);">
+                                    <th style="
+                                        padding: var(--spacing-md);
+                                        text-align: left;
+                                        font-weight: var(--font-semibold);
+                                        color: var(--color-text-secondary);
+                                    ">Producto</th>
+                                    <th style="
+                                        padding: var(--spacing-md);
+                                        text-align: center;
+                                        font-weight: var(--font-semibold);
+                                        color: var(--color-text-secondary);
+                                    ">Cantidad</th>
+                                    <th style="
+                                        padding: var(--spacing-md);
+                                        text-align: right;
+                                        font-weight: var(--font-semibold);
+                                        color: var(--color-text-secondary);
+                                    ">Precio Unit.</th>
+                                    <th style="
+                                        padding: var(--spacing-md);
+                                        text-align: center;
+                                        font-weight: var(--font-semibold);
+                                        color: var(--color-text-secondary);
+                                    ">Desc.</th>
+                                    <th style="
+                                        padding: var(--spacing-md);
+                                        text-align: right;
+                                        font-weight: var(--font-semibold);
+                                        color: var(--color-text-secondary);
+                                    ">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for line in order.lines.all %}
+                                    <tr style="border-bottom: var(--border-width-default) solid var(--color-border-light);">
+                                        <td style="padding: var(--spacing-md);">
+                                            <div style="font-weight: var(--font-semibold);">{{ line.item.name }}</div>
+                                            <div style="
+                                                font-size: var(--text-xs);
+                                                color: var(--color-text-tertiary);
+                                            ">{{ line.item.sku }}</div>
+                                        </td>
+                                        <td style="
+                                            padding: var(--spacing-md);
+                                            text-align: center;
+                                        ">{{ line.quantity }}</td>
+                                        <td style="
+                                            padding: var(--spacing-md);
+                                            text-align: right;
+                                        ">${{ line.unit_price|floatformat:0 }}</td>
+                                        <td style="
+                                            padding: var(--spacing-md);
+                                            text-align: center;
+                                        ">-</td>
+                                        <td style="
+                                            padding: var(--spacing-md);
+                                            text-align: right;
+                                            font-weight: var(--font-semibold);
+                                        ">${{ line.line_total|floatformat:0 }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                
+            {% endif %}
+            
+            {% comment %} Notes {% endcomment %}
+            {% if order.notes %}
+                {% include "components/catalog/card.html" with title="ðŸ“ Notas" %}
+                    <p style="
+                        margin: 0;
+                        color: var(--color-text-secondary);
+                        line-height: 1.6;
+                        white-space: pre-wrap;
+                    ">{{ order.notes }}</p>
+                
+            {% endif %}
+            
+            {% comment %} Timeline / Status History {% endcomment %}
+            {% if status_history %}
+                {% include "components/catalog/card.html" with title="ðŸ“… Historial" %}
+                    <div class="timeline" style="display: grid; gap: var(--spacing-lg);">
+                        {% for entry in status_history %}
+                            <div style="
+                                display: grid;
+                                grid-template-columns: 60px 1fr;
+                                gap: var(--spacing-md);
+                                padding-bottom: var(--spacing-lg);
+                                border-bottom: var(--border-width-default) solid var(--color-border-light);
+                            ">
+                                <div style="
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 50%;
+                                    background: var(--color-bg-secondary);
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: var(--text-xl);
+                                ">
+                                    {% if entry.status == "draft" %}ðŸ“
+                                    {% elif entry.status == "confirmed" %}âœ…
+                                    {% elif entry.status == "paid" %}ðŸ’³
+                                    {% elif entry.status == "fulfilled" %}ðŸ“¦
+                                    {% elif entry.status == "cancelled" %}âŒ
+                                    {% else %}ðŸ“‹{% endif %}
+                                </div>
+                                <div>
+                                    <p style="
+                                        margin: 0;
+                                        font-weight: var(--font-semibold);
+                                    ">
+                                        Estados: <strong>{{ entry.get_status_display }}</strong>
+                                    </p>
+                                    <p style="
+                                        margin: var(--spacing-xs) 0 0 0;
+                                        color: var(--color-text-tertiary);
+                                        font-size: var(--text-sm);
+                                    ">
+                                        {{ entry.created_at|date:"d/m/Y H:i" }}
+                                    </p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                
+            {% endif %}
+        </div>
+        
+        {% comment %} Sidebar {% endcomment %}
+        <div style="display: grid; gap: var(--spacing-lg);">
+            
+            {% comment %} Status Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="Estado Actual" %}
+                <div style="text-align: center;">
+                    {% include "components/catalog/badge_status.html" with status=order.status %}
+                </div>
+                
+                {% comment %} Status Transitions {% endcomment %}
+                {% if can_confirm %}
+                    <form method="post" action="{% url 'catalog:order_confirm' order.pk %}" style="margin-top: var(--spacing-md);">
+                        {% csrf_token %}
+                        {% include "components/catalog/button.html" with text="Confirmar" type="submit" variant="primary" %}
+                    </form>
+                {% endif %}
+                
+                {% if can_mark_paid %}
+                    <form method="post" action="{% url 'catalog:order_mark_paid' order.pk %}" style="margin-top: var(--spacing-md);">
+                        {% csrf_token %}
+                        {% include "components/catalog/button.html" with text="Marcar Pagada" type="submit" variant="primary" %}
+                    </form>
+                {% endif %}
+                
+                {% if can_fulfill %}
+                    <form method="post" action="{% url 'catalog:order_fulfill' order.pk %}" style="margin-top: var(--spacing-md);">
+                        {% csrf_token %}
+                        {% include "components/catalog/button.html" with text="Marcar Entregada" type="submit" variant="primary" %}
+                    </form>
+                {% endif %}
+            
+            
+            {% comment %} Summary Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="ðŸ’° Totales" %}
+                <div style="display: grid; gap: var(--spacing-md); font-size: var(--text-sm);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                        <span style="color: var(--color-text-secondary);">Subtotal:</span>
+                        <span style="text-align: right; font-weight: var(--font-semibold);">${{ order.subtotal|floatformat:0 }}</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                        <span style="color: var(--color-text-secondary);">Impuestos:</span>
+                        <span style="text-align: right; font-weight: var(--font-semibold);">${{ order.tax_total|floatformat:0 }}</span>
+                    </div>
+                    <hr style="border: none; border-top: var(--border-width-default) solid var(--color-border-light); margin: var(--spacing-sm) 0;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                        <span style="font-weight: var(--font-semibold);">Total:</span>
+                        <span style="
+                            text-align: right;
+                            font-size: var(--text-lg);
+                            font-weight: var(--font-bold);
+                            color: var(--color-primary);
+                        ">${{ order.total|floatformat:0 }}</span>
+                    </div>
+                </div>
+            
+            
+            {% comment %} Info Card {% endcomment %}
+            {% include "components/catalog/card.html" with title="â„¹ï¸ Detalles" %}
+                <div style="display: grid; gap: var(--spacing-md); font-size: var(--text-sm);">
+                    <div>
+                        <p style="
+                            margin: 0 0 var(--spacing-xs) 0;
+                            color: var(--color-text-tertiary);
+                            font-weight: var(--font-semibold);
+                        ">Email:</p>
+                        <p style="margin: 0;">{{ order.customer_email }}</p>
+                    </div>
+                    <div>
+                        <p style="
+                            margin: 0 0 var(--spacing-xs) 0;
+                            color: var(--color-text-tertiary);
+                            font-weight: var(--font-semibold);
+                        ">Creada:</p>
+                        <p style="margin: 0;">{{ order.created_at|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    <div>
+                        <p style="
+                            margin: 0 0 var(--spacing-xs) 0;
+                            color: var(--color-text-tertiary);
+                            font-weight: var(--font-semibold);
+                        ">Vencimiento:</p>
+                        <p style="margin: 0;">{{ order.due_date|date:"d/m/Y" }}</p>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+{% endblock %}
+

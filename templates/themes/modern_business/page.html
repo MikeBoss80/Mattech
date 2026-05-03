@@ -1,0 +1,19 @@
+{% extends "themes/modern_business/base.html" %}
+
+{% block content %}
+{% for section in page_sections %}
+    {% if section.section_type == 'hero' %}
+        {% include "themes/modern_business/sections/hero.html" with section=section %}
+    {% elif section.section_type == 'features' %}
+        {% include "themes/modern_business/sections/features.html" with section=section %}
+    {% elif section.section_type == 'text' %}
+        {% include "themes/modern_business/sections/text.html" with section=section %}
+    {% elif section.section_type == 'contact_form' %}
+        {% include "themes/modern_business/sections/contact_form.html" with section=section %}
+    {% elif section.section_type == 'gallery' %}
+        {% include "themes/modern_business/sections/gallery.html" with section=section %}
+    {% elif section.section_type == 'testimonials' %}
+        {% include "themes/modern_business/sections/testimonials.html" with section=section %}
+    {% endif %}
+{% endfor %}
+{% endblock %}

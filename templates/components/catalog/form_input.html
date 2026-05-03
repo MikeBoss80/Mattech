@@ -1,0 +1,66 @@
+{% comment %}
+Componente: Form Input (text, email, number, etc)
+Input base reutilizable
+
+Uso interno desde form_field.html
+{% endcomment %}
+
+{% if field.value %}
+    {{ field }}
+{% else %}
+    {{ field }}
+{% endif %}
+
+<style>
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="tel"],
+input[type="url"] {
+    display: block;
+    width: 100%;
+    height: var(--form-input-height);
+    padding: var(--form-input-padding);
+    border: var(--border-width-default) solid var(--form-input-border);
+    border-radius: var(--form-input-radius);
+    background-color: var(--form-input-bg);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    transition: border-color var(--duration-fast) var(--timing-ease-in-out),
+                box-shadow var(--duration-fast) var(--timing-ease-in-out);
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus {
+    outline: none;
+    border-color: var(--form-input-focus-border);
+    box-shadow: 0 0 0 3px var(--form-input-focus-ring);
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="number"]::placeholder,
+input[type="password"]::placeholder,
+input[type="tel"]::placeholder,
+input[type="url"]::placeholder {
+    color: var(--color-text-tertiary);
+}
+
+input[type="text"]:disabled,
+input[type="email"]:disabled,
+input[type="number"]:disabled,
+input[type="password"]:disabled,
+input[type="tel"]:disabled,
+input[type="url"]:disabled {
+    background-color: var(--color-gray-100);
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+}
+</style>

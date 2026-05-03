@@ -1,0 +1,32 @@
+<section class="relative bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-20 {% if section.custom_css_class %}{{ section.custom_css_class }}{% endif %}"
+         {% if section.background_color %}style="background-color: {{ section.background_color }};"{% endif %}>
+    
+    {% if section.background_image %}
+    <div class="absolute inset-0 z-0">
+        <img src="{{ section.background_image.file.url }}" alt="" class="w-full h-full object-cover opacity-30">
+    </div>
+    {% endif %}
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            {% if section.content.heading %}
+            <h1 class="text-5xl font-bold mb-6">
+                {{ section.content.heading }}
+            </h1>
+            {% endif %}
+            
+            {% if section.content.subheading %}
+            <p class="text-xl mb-8 text-gray-100">
+                {{ section.content.subheading }}
+            </p>
+            {% endif %}
+            
+            {% if section.content.cta_text %}
+            <a href="{{ section.content.cta_link|default:'#' }}" 
+               class="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                {{ section.content.cta_text }}
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MATTECH - Plataforma Multi-Servicios para Negocios{% endblock %}</title>
+    
+    <!-- SEO -->
+    <meta name="description" content="{% block meta_description %}Crea páginas web profesionales para tu negocio con nuestra plataforma multi-{% endblock %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (Compiled with Custom Configuration) -->
+    <link rel="stylesheet" href="{% static 'css/dist/output.css' %}">
+    
+    <!-- Flowbite CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --mt-bg: #0a0d12;
+            --mt-surface: #111722;
+            --mt-surface-2: #171f2d;
+            --mt-text: #edf1f7;
+            --mt-muted: #9aa6ba;
+            --mt-coral: #ff6d4d;
+            --mt-coral-2: #ff3d3d;
+            --mt-line: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(1200px 600px at 12% -10%, rgba(255, 109, 77, 0.22), transparent 60%),
+                        radial-gradient(900px 500px at 90% -20%, rgba(255, 61, 61, 0.18), transparent 62%),
+                        var(--mt-bg);
+            color: var(--mt-text);
+        }
+
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .tech-grid {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .glass-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+            border: 1px solid var(--mt-line);
+            backdrop-filter: blur(6px);
+        }
+
+        .brand-button {
+            background: linear-gradient(110deg, var(--mt-coral), var(--mt-coral-2));
+        }
+
+        .showcase-brand-logo-wrap {
+            overflow: hidden;
+            background: transparent;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(244, 194, 119, 0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showcase-brand-logo-img {
+            width: 90%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: inherit;
+            border: 1px solid rgba(244, 194, 119, 0.16);
+            display: block;
+        }
+
+        .showcase-brand-logo-fallback {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #edf1f7;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .glass-card input:not([type='checkbox']),
+        .glass-card textarea,
+        .glass-card select {
+            background: rgba(10, 13, 18, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--mt-text);
+            caret-color: var(--mt-text);
+        }
+
+        .glass-card input:not([type='checkbox'])::placeholder,
+        .glass-card textarea::placeholder {
+            color: #8f9bad;
+        }
+
+        .glass-card input:not([type='checkbox']):focus,
+        .glass-card textarea:focus,
+        .glass-card select:focus {
+            border-color: var(--mt-coral);
+            box-shadow: 0 0 0 3px rgba(255, 109, 77, 0.2);
+        }
+
+        .glass-card select option {
+            background: #0f141d;
+            color: var(--mt-text);
+        }
+
+        .glass-card input:-webkit-autofill,
+        .glass-card input:-webkit-autofill:hover,
+        .glass-card input:-webkit-autofill:focus,
+        .glass-card textarea:-webkit-autofill,
+        .glass-card select:-webkit-autofill {
+            -webkit-text-fill-color: var(--mt-text);
+            -webkit-box-shadow: 0 0 0 1000px rgba(10, 13, 18, 0.82) inset;
+            transition: background-color 9999s ease-out 0s;
+        }
+
+        .mt-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            border-radius: 0.85rem;
+            border: 1px solid;
+            padding: 0.8rem 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .mt-alert-icon {
+            margin-top: 2px;
+            height: 1rem;
+            width: 1rem;
+            flex-shrink: 0;
+        }
+
+        .mt-alert-success {
+            border-color: rgba(74, 222, 128, 0.35);
+            background: rgba(74, 222, 128, 0.1);
+            color: #bbf7d0;
+        }
+
+        .mt-alert-error {
+            border-color: rgba(248, 113, 113, 0.35);
+            background: rgba(248, 113, 113, 0.1);
+            color: #fecaca;
+        }
+
+        .mt-alert-warning {
+            border-color: rgba(251, 191, 36, 0.35);
+            background: rgba(251, 191, 36, 0.1);
+            color: #fde68a;
+        }
+
+        .mt-alert-info {
+            border-color: rgba(96, 165, 250, 0.35);
+            background: rgba(96, 165, 250, 0.1);
+            color: #bfdbfe;
+        }
+
+        #logout-confirm-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: none;
+        }
+
+        #logout-confirm-modal.is-open {
+            display: block;
+        }
+
+        #logout-confirm-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(2px);
+        }
+
+        .mt-modal-shell {
+            position: relative;
+            z-index: 1;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .mt-modal-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 28rem;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="antialiased">
+    
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 border-b border-white/10 bg-[#0a0d12]/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="{% url 'showcase:home' %}" class="flex items-center space-x-2 group">
+                        <div class="showcase-brand-logo-wrap transform group-hover:scale-110 transition-transform duration-300" style="width: 4.6rem; height: 2.9rem;">
+                            <img
+                                src="{% static 'images/brand/logo_mattech1.png' %}"
+                                alt="MatTech"
+                                class="showcase-brand-logo-img"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                            >
+                            <span class="showcase-brand-logo-fallback brand-button" style="width: 100%; height: 100%;">M</span>
+                        </div>
+                        <span class="text-2xl font-display font-bold text-white">MATTECH</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="{% url 'showcase:home' %}#services" class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">Servicios</a>
+                    <a href="{% url 'showcase:home' %}#features" class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">Features</a>
+                    <a href="{% url 'showcase:home' %}#testimonials" class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">Clientes</a>
+                    <a href="{% url 'showcase:home' %}#faq" class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">FAQ</a>
+                    <a href="{% url 'showcase:contact' %}" class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">Contacto</a>
+                    {% if request.user.is_authenticated %}
+                        <span class="px-4 py-2 text-sm text-gray-300">{{ request.user.email }}</span>
+                        <form id="logout-form-desktop" method="post" action="{% url 'showcase:logout' %}" class="ml-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{% url 'showcase:home' %}">
+                            <input type="hidden" name="confirm_logout" value="1">
+                            <button type="button" class="js-open-logout-modal px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">
+                                Cerrar sesion
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'showcase:login' %}" class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 font-medium">Login</a>
+                        <a href="{% url 'showcase:signup' %}" class="ml-2 px-6 py-2.5 text-white rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300 font-semibold brand-button">
+                            Empezar
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button type="button" data-collapse-toggle="mobile-menu" class="inline-flex items-center p-2 text-gray-200 rounded-lg hover:bg-white/10">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div class="hidden md:hidden pb-4" id="mobile-menu">
+                <div class="flex flex-col space-y-2">
+                    <a href="{% url 'showcase:home' %}#services" class="px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg">Servicios</a>
+                    <a href="{% url 'showcase:home' %}#features" class="px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg">Features</a>
+                    <a href="{% url 'showcase:home' %}#testimonials" class="px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg">Clientes</a>
+                    <a href="{% url 'showcase:home' %}#faq" class="px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg">FAQ</a>
+                    <a href="{% url 'showcase:contact' %}" class="px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg">Contacto</a>
+                    {% if request.user.is_authenticated %}
+                        <span class="px-4 py-2 text-sm text-gray-300">{{ request.user.email }}</span>
+                        <form id="logout-form-mobile" method="post" action="{% url 'showcase:logout' %}" class="px-4">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{% url 'showcase:home' %}">
+                            <input type="hidden" name="confirm_logout" value="1">
+                            <button type="button" class="js-open-logout-modal w-full px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg text-left">Cerrar sesion</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'showcase:login' %}" class="px-4 py-2 text-gray-300 hover:bg-white/10 rounded-lg">Login</a>
+                        <a href="{% url 'showcase:signup' %}" class="px-4 py-2 text-white rounded-lg text-center brand-button">Empezar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-white/10 bg-[#0a0d12] tech-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="showcase-brand-logo-wrap" style="width: 4.6rem; height: 2.9rem;">
+                            <img
+                                src="{% static 'images/brand/logo_mattech1.png' %}"
+                                alt="MatTech"
+                                class="showcase-brand-logo-img"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                            >
+                            <span class="showcase-brand-logo-fallback brand-button" style="width: 100%; height: 100%;">M</span>
+                        </div>
+                        <span class="text-2xl font-display font-bold">MATTECH</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Plataforma SaaS para presencia digital, servicios y captacion de leads con arquitectura multi-tenant.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-[#ff6d4d] rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-[#ff3d3d] rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-[#ff6d4d] rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Product</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'showcase:home' %}#features" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>Features</a></li>
+                        <li><a href="{% url 'showcase:pricing' %}" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>Pricing</a></li>
+                        <li><a href="{% url 'showcase:examples' %}" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>Examples</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'showcase:about' %}" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>About</a></li>
+                        <li><a href="{% url 'showcase:contact' %}" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>Documentacion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center group">
+                            <span class="w-0 group-hover:w-2 h-0.5 bg-[#ff6d4d] transition-all duration-200 mr-0 group-hover:mr-2"></span>Soporte</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm">&copy; 2026 MATTECH. Todos los derechos reservados.</p>
+                    <p class="text-gray-500 text-sm mt-2 md:mt-0">Construido para negocios que quieren crecer en digital.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% include 'components/logout_confirm_modal.html' %}
+
+    <!-- Flowbite JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

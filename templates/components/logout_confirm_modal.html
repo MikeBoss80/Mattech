@@ -1,0 +1,83 @@
+<div id="logout-confirm-modal" class="fixed inset-0 z-[1200] hidden" aria-hidden="true">
+    <div id="logout-confirm-overlay" class="absolute inset-0 bg-black/70 backdrop-blur-[2px]"></div>
+    <div class="relative z-[1] flex min-h-full items-center justify-center p-4">
+        <div class="glass-card relative z-[2] w-full max-w-md rounded-2xl p-6" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title" aria-describedby="logout-modal-description">
+            <h3 id="logout-modal-title" class="font-display text-2xl text-white">Cerrar sesion</h3>
+            <p id="logout-modal-description" class="mt-3 text-sm text-gray-300">
+                Estas por cerrar tu sesion actual. ¿Seguro que deseas continuar?
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button id="logout-cancel" type="button" class="rounded-xl border border-white/20 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10">
+                    Cancelar
+                </button>
+                <button id="logout-confirm" type="button" class="brand-button rounded-xl px-4 py-2 text-sm font-semibold text-white">
+                    Si, cerrar sesion
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const modal = document.getElementById('logout-confirm-modal');
+        const overlay = document.getElementById('logout-confirm-overlay');
+        const cancelBtn = document.getElementById('logout-cancel');
+        const confirmBtn = document.getElementById('logout-confirm');
+        const triggerButtons = document.querySelectorAll('.js-open-logout-modal');
+
+        if (!modal || !overlay || !cancelBtn || !confirmBtn || !triggerButtons.length) {
+            return;
+        }
+
+        let selectedForm = null;
+
+        const openModal = (formElement) => {
+            selectedForm = formElement;
+            if (!selectedForm) {
+                return;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('overflow-hidden');
+            confirmBtn.focus();
+        };
+
+        const closeModal = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('overflow-hidden');
+            selectedForm = null;
+        };
+
+        triggerButtons.forEach((button) => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const formElement = button.closest('form');
+                if (!formElement) {
+                    return;
+                }
+                openModal(formElement);
+            });
+        });
+
+        overlay.addEventListener('click', closeModal);
+        cancelBtn.addEventListener('click', closeModal);
+
+        confirmBtn.addEventListener('click', () => {
+            if (selectedForm) {
+                selectedForm.submit();
+            } else {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeModal();
+            }
+        });
+    })();
+</script>
